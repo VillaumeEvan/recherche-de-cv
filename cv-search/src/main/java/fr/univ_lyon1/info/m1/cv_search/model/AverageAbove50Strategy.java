@@ -1,0 +1,31 @@
+package fr.univ_lyon1.info.m1.cv_search.model;
+
+import java.util.List;
+
+/**
+ * Implements 'Average >= 50' strategy
+ */
+
+public class AverageAbove50Strategy implements SelectionStrategy
+{
+    @Override
+    public boolean strategy(Applicant applicant, List<String> skills)
+    {
+        int sum = 0;
+
+        for (String skill : skills) {
+            sum += applicant.getSkill(skill);
+        }
+
+        if (skills.isEmpty()) {
+            return false;
+        }
+
+        return (sum / skills.size()) >= 50;
+    }
+
+    @Override
+    public String toString() {
+        return "Average >= 50";
+    }
+}
