@@ -2,14 +2,15 @@ package fr.univ_lyon1.info.m1.cv_search.view;
 
 import java.io.File;
 
-import fr.univ_lyon1.info.m1.cv_search.model.Applicant;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantList;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantListBuilder;
+import fr.univ_lyon1.info.m1.cv_search.model.*;
+import javafx.beans.Observable;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -23,6 +24,7 @@ import javafx.stage.Stage;
 public class JfxView {
     private HBox searchSkillsBox;
     private VBox resultBox;
+    private ComboBox<TypeStrategy> strategy;
 
     /**
      * Create the main view of the application.
@@ -39,6 +41,8 @@ public class JfxView {
         Node searchSkillsBox = createCurrentSearchSkillsWidget();
         root.getChildren().add(searchSkillsBox);
 
+        Node strategyUse = createStrategyWidget();
+        root.getChildren().add(strategyUse);
 
         Node search = createSearchWidget();
         root.getChildren().add(search);
@@ -111,18 +115,20 @@ public class JfxView {
                 ApplicantList listApplicants
                     = new ApplicantListBuilder(new File(".")).build();
                 resultBox.getChildren().clear();
+
+                TypeStrategy currentStrategy = strategy.getValue();
                 for (Applicant a : listApplicants) {
-                    boolean selected = true;
-                    // TODO: OMG, don't ever do that ...
-                    for (Node skill : searchSkillsBox.getChildren()) {
-                        String skillName = ((Button) skill).getText();
-                        if (a.getSkill(skillName) < 50) {
-                            selected = false;
-                            break;
+                    if (currentStrategy.matches(a, searchSkillsBox)){
+                        if (!searchSkillsBox.getChildren().isEmpty()){
+                            int average = PrintAverage.average(a,searchSkillsBox);
+                            String stringAverage = String.valueOf(average);
+                            resultBox.getChildren().add(new Label(a.getName() + " avec une moyenne de : " +stringAverage));
+
                         }
-                    }
-                    if (selected) {
-                        resultBox.getChildren().add(new Label(a.getName()));
+                        else{
+                            resultBox.getChildren().add(new Label(a.getName()));
+
+                        }
                     }
                 }
             }
@@ -138,4 +144,16 @@ public class JfxView {
         searchSkillsBox = new HBox();
         return searchSkillsBox;
     }
+
+    private Node createStrategyWidget(){
+        strategy = new ComboBox<>();
+        strategy.getItems().addAll(
+                new All50Strategy(),
+                new All60Strategy(),
+                new Average50Strategy()
+        );
+        strategy.setValue(new All50Strategy());
+        return strategy;
+    }
+
 }
