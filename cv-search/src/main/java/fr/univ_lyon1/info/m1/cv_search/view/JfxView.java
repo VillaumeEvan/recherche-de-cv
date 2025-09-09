@@ -114,11 +114,9 @@ public class JfxView {
     /**
      * Create the widget used to trigger the search.
      */
-    private Node createSearchWidget()
-    {
+    private Node createSearchWidget() {
         Button search = new Button("Search");
-        search.setOnAction(event ->
-        {
+        search.setOnAction(event -> {
             SelectionStrategy selection = strategyBox.getSelectionModel().getSelectedItem();
             ApplicantList listApplicants = new ApplicantListBuilder(new File(".")).build();
             resultBox.getChildren().clear();
@@ -128,10 +126,8 @@ public class JfxView {
                 skills.add(((Button) skill).getText());
             }
 
-            for (Applicant applicant : listApplicants)
-            {
-                if (selection.strategy(applicant, skills))
-                {
+            for (Applicant applicant : listApplicants) {
+                if (selection.strategy(applicant, skills)) {
                     int sum = 0;
 
                     for (String skill : skills) {
@@ -158,7 +154,7 @@ public class JfxView {
         return searchSkillsBox;
     }
 
-    private Node createStrategyWidget(){
+    private Node createStrategyWidget() {
         strategyBox = new ComboBox<>();
         strategyBox.getItems().addAll(
                 new AllAbove50Strategy(),

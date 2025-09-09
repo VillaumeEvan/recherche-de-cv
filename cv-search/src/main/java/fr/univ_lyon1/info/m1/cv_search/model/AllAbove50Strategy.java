@@ -3,14 +3,12 @@ package fr.univ_lyon1.info.m1.cv_search.model;
 import java.util.List;
 
 /**
- * Implements 'All >= 50' strategy
+ * Implements 'All >= 50' strategy.
  */
 
-public class AllAbove50Strategy implements SelectionStrategy
-{
+public class AllAbove50Strategy implements SelectionStrategy {
     @Override
-    public boolean strategy(Applicant applicant, List<String> skills)
-    {
+    public boolean strategy(final Applicant applicant, final List<String> skills) {
         for (String skill : skills) {
             if (applicant.getSkill(skill) < 50) {
                 return false;

@@ -3,14 +3,11 @@ package fr.univ_lyon1.info.m1.cv_search.model;
 import java.util.List;
 
 /**
- * Implements 'Average >= 50' strategy
+ * Implements 'Average >= 50' strategy.
  */
-
-public class AverageAbove50Strategy implements SelectionStrategy
-{
+public class AverageAbove50Strategy implements SelectionStrategy {
     @Override
-    public boolean strategy(Applicant applicant, List<String> skills)
-    {
+    public boolean strategy(final Applicant applicant, final List<String> skills) {
         int sum = 0;
 
         for (String skill : skills) {
