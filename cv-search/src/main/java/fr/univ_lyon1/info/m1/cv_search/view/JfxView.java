@@ -19,7 +19,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -48,32 +47,10 @@ public class JfxView {
         Node searchSkillsBox = createCurrentSearchSkillsWidget();
         root.getChildren().add(searchSkillsBox);
 
-        // https://openjfx.io/javadoc/21/javafx.controls/javafx/scene/control/ComboBox.html
-
         HBox selectionBox = new HBox();
         Label labelStrategy = new Label("Strategy:");
-
-        strategyBox = new ComboBox<>();
-        strategyBox.getItems().addAll(
-            new AllAbove50Strategy(),
-            new AllAbove60Strategy(),
-            new AverageAbove50Strategy()
-        );
-
-        strategyBox.setCellFactory(param -> {
-            return new ListCell<>()
-            {
-                @Override
-                protected void updateItem(SelectionStrategy item, boolean empty) {
-                    super.updateItem(item, empty);
-                    setText(empty || item == null ? null : item.toString());
-                }
-            };
-        });
-
-        strategyBox.getSelectionModel().selectFirst(); // default selection
-
-        selectionBox.getChildren().addAll(labelStrategy, strategyBox);
+        Node strategyUse = createStrategyWidget();
+        selectionBox.getChildren().addAll(labelStrategy, strategyUse);
         root.getChildren().add(selectionBox);
 
         Node search = createSearchWidget();
@@ -171,7 +148,7 @@ public class JfxView {
 
         return search;
     }
-    
+
     /**
      * Create the widget showing the list of skills currently searched
      * for.
@@ -180,4 +157,16 @@ public class JfxView {
         searchSkillsBox = new HBox();
         return searchSkillsBox;
     }
+
+    private Node createStrategyWidget(){
+        strategyBox = new ComboBox<>();
+        strategyBox.getItems().addAll(
+                new AllAbove50Strategy(),
+                new AllAbove60Strategy(),
+                new AverageAbove50Strategy()
+        );
+        strategyBox.setValue(new AllAbove50Strategy());
+        return strategyBox;
+    }
+
 }
