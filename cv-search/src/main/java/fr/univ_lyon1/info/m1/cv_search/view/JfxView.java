@@ -4,13 +4,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import fr.univ_lyon1.info.m1.cv_search.model.Applicant;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantList;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantListBuilder;
-import fr.univ_lyon1.info.m1.cv_search.model.SelectionStrategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AllAbove50Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AllAbove60Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AverageAbove50Strategy;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
