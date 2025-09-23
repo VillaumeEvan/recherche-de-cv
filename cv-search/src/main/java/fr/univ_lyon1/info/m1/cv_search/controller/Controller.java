@@ -12,20 +12,38 @@ import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Controller {
 
     private final Model model;
-    private final View view;
+    private View view;
 
     public Controller(Model model, View view) {
         this.model = model;
         this.view = view;
+    }
+
+    public void initSet()
+    {
+        List<SelectionStrategy> strategies = new ArrayList<>(Arrays.asList(
+            new AllAbove50Strategy(),
+            new AverageAbove50Strategy(),
+            new AllAbove60Strategy()
+        ));
+
+        view.setStrategies(strategies, strategies.getFirst());
 
         view.setOnAddSkill(event -> addSkill());
-
+        view.setOnSearch(event -> search());
     }
 
     public void addSkill() {
@@ -37,29 +55,27 @@ public class Controller {
         view.addSkillButton(skill, event -> view.removeSkillButton((Button) event.getSource()));
     }
 
+    public void search(){
+        SelectionStrategy selection = view.getStrategy();
+        ApplicantList listApplicants = new ApplicantListBuilder(new File(".")).build();
+        view.clearResultBox();
+        List<String> skills = view.getSkills();
+        for (Applicant applicant : listApplicants) {
+            if (selection.strategy(applicant, skills)) {
+                int sum = 0;
 
-//    public void newSkillWidget(String text){
-//                if (text.equals("")) {
-//                    return; // Do nothing
-//                }
-//                View.addSkillButton(text);
-//                Button skillBtn = new Button(text);
-//                searchSkillsBox.getChildren().add(skillBtn);
-//                skillBtn.setOnAction(new EventHandler<ActionEvent>() {
-//                    @Override
-//                    public void handle(final ActionEvent event) {
-//                        searchSkillsBox.getChildren().remove(skillBtn);
-//                    }
-//                });
-//
-//                textField.setText("");
-//                textField.requestFocus();
-//            }
-//        };
-//        submitButton.setOnAction(skillHandler);
-//        textField.setOnAction(skillHandler);
-//
-//    }
-//
+                for (String skill : skills) {
+                    sum += applicant.getSkill(skill);
+                }
+
+                double avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
+                String text = applicant.getName() + " (Avg : " + avg + ")";
+
+                view.addResultBox(text);
+
+            }
+        }
+
+    }
 
 }

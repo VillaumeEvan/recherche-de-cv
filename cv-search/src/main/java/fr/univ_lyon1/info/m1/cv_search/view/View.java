@@ -1,8 +1,7 @@
 package fr.univ_lyon1.info.m1.cv_search.view;
 
-import fr.univ_lyon1.info.m1.cv_search.controller.Controller;
-import fr.univ_lyon1.info.m1.cv_search.model.Model;
-import fr.univ_lyon1.info.m1.cv_search.model.Observer;
+
+import fr.univ_lyon1.info.m1.cv_search.model.*;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
@@ -15,21 +14,21 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 public class View implements Observer {
-    private ModuleLayer.Controller controller;
+
     private HBox searchSkillsBox;
     private VBox resultBox;
-//    private ComboBox<SelectionStrategy> strategyBox;
+    private ComboBox<SelectionStrategy> strategyBox;
 
     private Button submitButton;
+    private Button searchButton;
     private TextField textField;
 
     @Override
-    public void update(Model model) {
+    public void update(Model model) { // TODO : voir où le met
         System.out.println("updated");
     }
 
@@ -39,14 +38,13 @@ public class View implements Observer {
     public View(final Stage stage, final int width, final int height) {
         // Name of window
         stage.setTitle("Search for CV");
-
         VBox root = new VBox();
 
-        Node newSkillBox = createNewSkillWidget();
-        root.getChildren().add(newSkillBox);
-
-        Node searchSkillsBox = createCurrentSearchSkillsWidget();
-        root.getChildren().add(searchSkillsBox);
+        root.getChildren().add(createNewSkillWidget());
+        root.getChildren().add(createCurrentSearchSkillsWidget());
+        root.getChildren().add(createStrategyWidget());
+        root.getChildren().add(createSearchWidget());
+        root.getChildren().add(createResultsWidget());
 
 
         // Everything's ready: add it to the scene and display it
@@ -55,10 +53,59 @@ public class View implements Observer {
         stage.show();
     }
 
-    private Node createCurrentSearchSkillsWidget() {
-       searchSkillsBox = new HBox();
-       return searchSkillsBox;
+    public void addSkillButton(String skillName, EventHandler<ActionEvent> removeHandler) {
+        Button skillButton = new Button(skillName);
+        skillButton.setOnAction(removeHandler);
+        searchSkillsBox.getChildren().add(skillButton);
+        textField.setText("");
+        textField.requestFocus();
     }
+
+    public void removeSkillButton(Button skillButton){
+        searchSkillsBox.getChildren().remove(skillButton);
+    }
+
+    public void setOnAddSkill(EventHandler<ActionEvent> event) {
+        submitButton.setOnAction(event);
+        textField.setOnAction(event);
+    }
+
+    public void setOnSearch(EventHandler<ActionEvent> event) {
+        searchButton.setOnAction(event);
+    }
+
+    public void setStrategies(List<SelectionStrategy> strategies, SelectionStrategy defaultStrategy) {
+        strategyBox.getItems().addAll(strategies);
+        strategyBox.setValue(defaultStrategy);
+    }
+
+    public String getNewSkillText(){
+        return textField.getText().strip();
+    }
+
+    public SelectionStrategy getStrategy(){
+        return strategyBox.getValue();
+    }
+
+    public List<String> getSkills(){
+        List<String> skills = new ArrayList<>();
+        for (Node skill : searchSkillsBox.getChildren()) {
+            skills.add(((Button) skill).getText());
+        }
+        return skills;
+
+    }
+
+    public void clearResultBox(){
+        resultBox.getChildren().clear();
+    }
+
+    public void addResultBox(String text){
+        resultBox.getChildren().add(new Label(text));
+    }
+
+
+
 
 
     /**
@@ -74,22 +121,32 @@ public class View implements Observer {
         return newSkillBox;
     }
 
-    public void setOnAddSkill(EventHandler<ActionEvent> event) {
-        submitButton.setOnAction(event);
-        textField.setOnAction(event);
+    private Node createStrategyWidget() {
+        strategyBox = new ComboBox<>();
+        return new HBox(new Label("Strategy:"), strategyBox);
     }
 
-    public String getNewSkillText(){
-        return textField.getText().strip();
+    // TODO : createResultWidget
+
+    private Node createCurrentSearchSkillsWidget() {
+        searchSkillsBox = new HBox();
+        return searchSkillsBox;
     }
 
-    public void addSkillButton(String skillName, EventHandler<ActionEvent> removeHandler) {
-        Button skillButton = new Button(skillName);
-        skillButton.setOnAction(removeHandler);
-        searchSkillsBox.getChildren().add(skillButton);
+    private Node createSearchWidget() {
+        searchButton = new Button("Search");
+        return searchButton;
     }
 
-    public void removeSkillButton(Button skillButton){
-        searchSkillsBox.getChildren().remove(skillButton);
+    /**
+     * Create the widget showing the list of applicants.
+     */
+    private Node createResultsWidget() {
+        resultBox = new VBox();
+        return resultBox;
     }
+
+
+
+
 }

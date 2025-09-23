@@ -18,6 +18,7 @@ public class App extends Application {
         Model model = new Model();
         View view = new View(stage, 600, 600);
         Controller controller = new Controller(model, view);
+        controller.initSet();
     }
 
     /**
