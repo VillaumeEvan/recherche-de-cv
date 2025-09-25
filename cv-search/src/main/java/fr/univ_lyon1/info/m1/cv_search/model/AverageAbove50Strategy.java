@@ -6,6 +6,7 @@ import java.util.List;
  * Implements 'Average >= 50' strategy.
  */
 public class AverageAbove50Strategy implements SelectionStrategy {
+
     @Override
     public boolean strategy(final Applicant applicant, final List<String> skills) {
         int sum = 0;

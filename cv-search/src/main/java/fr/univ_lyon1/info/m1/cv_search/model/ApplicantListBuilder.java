@@ -21,12 +21,14 @@ public class ApplicantListBuilder {
      */
     public ApplicantList build() {
         ApplicantList applicants = new ApplicantList();
+
         for (File f : directory.listFiles()) {
             if (f.isFile() && f.getName().endsWith(".yaml")) {
                 Applicant a = new ApplicantBuilder(f).build();
                 applicants.add(a);
             }
         }
+
         return applicants;
     }
 }

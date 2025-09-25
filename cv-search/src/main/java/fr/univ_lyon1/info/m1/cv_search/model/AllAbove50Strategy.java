@@ -5,8 +5,8 @@ import java.util.List;
 /**
  * Implements 'All >= 50' strategy.
  */
-
 public class AllAbove50Strategy implements SelectionStrategy {
+
     @Override
     public boolean strategy(final Applicant applicant, final List<String> skills) {
         for (String skill : skills) {
