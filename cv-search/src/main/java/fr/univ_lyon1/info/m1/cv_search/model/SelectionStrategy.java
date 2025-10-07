@@ -6,6 +6,7 @@ import java.util.List;
  * Interface for selection strategies.
  */
 public interface SelectionStrategy {
+
     /**
      * Apply selected strategy.
      */

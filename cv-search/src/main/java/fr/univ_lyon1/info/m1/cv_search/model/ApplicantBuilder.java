@@ -35,6 +35,7 @@ public class ApplicantBuilder {
         Applicant a = new Applicant();
         Yaml yaml = new Yaml();
         Map<String, Object> map;
+
         try {
             map = yaml.load(new FileInputStream(file));
         } catch (FileNotFoundException e) {

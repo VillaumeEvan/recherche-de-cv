@@ -7,6 +7,7 @@ import java.util.Map;
  * Applicant, i.e. person having a name and a list of (skill, score) pairs.
  */
 public class Applicant {
+
     private Map<String, Integer> skills = new HashMap<>();
     private String name;
 
