@@ -2,7 +2,9 @@ package fr.univ_lyon1.info.m1.cv_search.view;
 
 import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.model.Observer;
-import fr.univ_lyon1.info.m1.cv_search.model.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
+import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -18,6 +20,10 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.SKILL_REMOVED;
 
 /**
  * The {@code View} class represents the graphical user interface of the application.
@@ -36,14 +42,47 @@ public class View implements Observer {
     private TextField textField;
     private ComboBox<SelectionStrategy> strategyBox;
 
+    private Consumer<String> removeSkillHandler;
+    private Consumer<SelectionStrategy> changeStrategieHandler;
+
     /**
      * Updates the view when the observed {@link Model} changes.
      *
-     * @param model the model instance that triggered the update
+     * @param event the model instance that triggered the update
      */
     @Override
-    public void update(final Model model) {
-        System.out.println("updated");
+    public void update(final Event event) {
+        switch (event.getType()) {
+
+            case SKILL_ADDED -> {
+                System.out.println("SKILL ADDED");
+                addSkillButton((String) event.getData());
+            }
+            case SKILL_REMOVED -> {
+                System.out.println("SKILL REMOVED");
+                String skillName = (String) event.getData();
+                Button removeButton = new Button();
+                for (Node node : searchSkillsBox.getChildren()) {
+                    if (node instanceof Button button && button.getText().equals(skillName)) {
+                        removeButton = (Button) node;
+                    }
+                }
+
+                removeSkillButton(removeButton);
+            }
+            case STRATEGY_CHANGED -> {
+                System.out.println("STRATEGY CHANGED");
+                SelectionStrategy newStrategy = (SelectionStrategy) event.getData();
+                strategyBox.setValue(newStrategy);
+            }
+            case SEARCH -> {
+                clearResultBox();
+                addResultBox((String) event.getData());
+            }
+            default -> {
+                System.out.println("default");
+            }
+        }
     }
 
     /**
@@ -75,12 +114,15 @@ public class View implements Observer {
      * Adds a button representing a skill in the search skills box.
      *
      * @param skillName     the name of the skill to display
-     * @param removeHandler the handler executed when the button is clicked (removes the skill)
      */
-    public void addSkillButton(final String skillName,
-                               final EventHandler<ActionEvent> removeHandler) {
+    public void addSkillButton(final String skillName) {
         Button skillButton = new Button(skillName);
-        skillButton.setOnAction(removeHandler);
+        skillButton.setOnAction(e -> {
+            if (removeSkillHandler != null) {
+                removeSkillHandler.accept(skillButton.getText());
+            }
+        });
+
         searchSkillsBox.getChildren().add(skillButton);
         textField.setText("");
         textField.requestFocus();
@@ -105,6 +147,10 @@ public class View implements Observer {
         textField.setOnAction(event);
     }
 
+    public void setOnRemoveSkill(Consumer<String> handler) {
+        this.removeSkillHandler = handler;
+    }
+
     /**
      * Defines the action executed when the search button is clicked.
      *
@@ -124,6 +170,16 @@ public class View implements Observer {
                               final SelectionStrategy defaultStrategy) {
         strategyBox.getItems().addAll(strategies);
         strategyBox.setValue(defaultStrategy);
+
+        strategyBox.setOnAction(event -> {
+            if (changeStrategieHandler != null) {
+                changeStrategieHandler.accept(strategyBox.getValue());
+            }
+        });
+    }
+
+    public void setOnChangeStrategie(Consumer<SelectionStrategy> handler){
+        this.changeStrategieHandler = handler;
     }
 
     /**

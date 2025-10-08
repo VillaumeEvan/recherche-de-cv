@@ -1,21 +1,22 @@
 package fr.univ_lyon1.info.m1.cv_search.controller;
 
-import fr.univ_lyon1.info.m1.cv_search.model.Applicant;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantList;
-import fr.univ_lyon1.info.m1.cv_search.model.ApplicantListBuilder;
-import fr.univ_lyon1.info.m1.cv_search.model.SelectionStrategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AllAbove50Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AllAbove60Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.AverageAbove50Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
+import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove50Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove60Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.AverageAbove50Strategy;
 import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 
 import javafx.scene.control.Button;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
+import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.*;
 
 /**
  * The {@code Controller} class acts as the link between the {@link Model} and the {@link View}.
@@ -25,17 +26,20 @@ import java.util.List;
 public class Controller {
 
     private final Model model;
-    private View view;
+    private List<View> views;
 
     /**
      * Creates a new Controller with the given model and view.
      *
      * @param model the application model containing the data
-     * @param view  the view managing the UI
+     * @param views  the view managing the UI
      */
-    public Controller(final Model model, final View view) {
+    public Controller(final Model model, final List<View> views) {
         this.model = model;
-        this.view = view;
+        this.views = views;
+        for (View view : views) {
+            model.addObserver(view);
+        }
     }
 
     /**
@@ -48,10 +52,15 @@ public class Controller {
             new AverageAbove50Strategy(),
             new AllAbove60Strategy()
         ));
-
-        view.setStrategies(strategies, strategies.getFirst());
-        view.setOnAddSkill(event -> addSkill());
-        view.setOnSearch(event -> search());
+        SelectionStrategy currentStrategy = strategies.getFirst();
+        model.setStrategy(currentStrategy);
+        for (View view : views) {
+            view.setStrategies(strategies, currentStrategy );
+            view.setOnAddSkill(event -> addSkill(view));
+            view.setOnSearch(event -> search());
+            view.setOnRemoveSkill(this::removeSkill);
+            view.setOnChangeStrategie(this::changeStrategy);
+        }
     }
 
     /**
@@ -59,14 +68,22 @@ public class Controller {
      * If the input is empty, nothing is added.
      * The skill is also linked to a button allowing its removal.
      */
-    public void addSkill() {
+    public void addSkill(View view) {
         String skill = view.getNewSkillText();
 
         if (skill.isEmpty()) {
             return;
         }
 
-        view.addSkillButton(skill, event -> view.removeSkillButton((Button) event.getSource()));
+        model.addSkill(skill);
+    }
+
+    public void removeSkill(String button) {
+        model.removeSkill(button);
+    }
+
+    public void changeStrategy(SelectionStrategy strategy) {
+        model.setStrategy(strategy);
     }
 
     /**
@@ -76,25 +93,6 @@ public class Controller {
      * of each matching applicant.
      */
     public void search() {
-        SelectionStrategy selection = view.getStrategy();
-        ApplicantList listApplicants = new ApplicantListBuilder(new File(".")).build();
-        List<String> skills = view.getSkills();
-
-        view.clearResultBox();
-
-        for (Applicant applicant : listApplicants) {
-            if (selection.strategy(applicant, skills)) {
-                int sum = 0;
-
-                for (String skill : skills) {
-                    sum += applicant.getSkill(skill);
-                }
-
-                double avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
-                String text = applicant.getName() + " (Avg : " + avg + ")";
-
-                view.addResultBox(text);
-            }
-        }
+        model.search();
     }
 }

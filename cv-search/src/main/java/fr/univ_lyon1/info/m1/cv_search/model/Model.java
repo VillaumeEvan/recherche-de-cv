@@ -1,5 +1,13 @@
 package fr.univ_lyon1.info.m1.cv_search.model;
 
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantListBuilder;
+import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
+import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,14 +20,41 @@ import java.util.List;
  */
 public class Model {
 
+    private ApplicantList applicants = new ApplicantListBuilder(new File(".")).build();
     private List<Observer> observers = new ArrayList<>();
+    private List<String> skills = new ArrayList<>();
+    private SelectionStrategy strategy ;
+
+    public ApplicantList getApplicants() {
+        return applicants;
+    }
+
+    public String getAverage(Applicant applicant, SelectionStrategy selection, List<String> skills) {
+        String text = "";
+        if (selection.strategy(applicant, skills)) {
+            int sum = 0;
+
+            for (String skill : skills) {
+                sum += applicant.getSkill(skill);
+            }
+
+            double avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
+            text = applicant.getName() + " (Avg : " + avg + ")";
+        }
+        return text;
+    }
+
+    public void setStrategy(SelectionStrategy strategy) {
+        this.strategy = strategy;
+        notifyObservers(new Event(EventType.STRATEGY_CHANGED, strategy));
+    }
 
     /**
      * Registers a new {@link Observer} to this model.
      *
      * @param observer the observer to add
      */
-    private void addObserver(final Observer observer) {
+    public void addObserver(final Observer observer) {
         observers.add(observer);
     }
 
@@ -28,8 +63,34 @@ public class Model {
      *
      * @param observer the observer to remove
      */
-    private void removeObserver(final Observer observer) {
+    public void removeObserver(final Observer observer) {
         observers.remove(observer);
+    }
+
+    public void addSkill(String skill) {
+        if (!skills.contains(skill)) {
+            skills.add(skill);
+            notifyObservers(new Event(EventType.SKILL_ADDED, skill));
+        }
+    }
+
+    public void removeSkill(String skill) {
+        if (skills.remove(skill)) {
+            notifyObservers(new Event(EventType.SKILL_REMOVED, skill));
+        }
+    }
+
+    public void search(){
+        StringBuilder texts = new StringBuilder();
+        for (Applicant applicant : applicants) {
+            if (!skills.isEmpty()) {
+                String text = getAverage(applicant, strategy, skills);
+                if (!text.isEmpty()) {
+                    texts.append(text).append("\n");
+                }
+            }
+        }
+        notifyObservers(new Event(EventType.SEARCH, texts.toString()));
     }
 
     /**
@@ -39,9 +100,9 @@ public class Model {
      * passing this model as a parameter.
      * </p>
      */
-    public void notifyObservers() {
+    public void notifyObservers(Event event) {
         for (Observer observer : observers) {
-            observer.update(this);
+            observer.update(event);
         }
     }
 }

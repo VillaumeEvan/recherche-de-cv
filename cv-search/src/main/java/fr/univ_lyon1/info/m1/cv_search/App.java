@@ -6,6 +6,9 @@ import fr.univ_lyon1.info.m1.cv_search.view.View;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Main class for the application (structure imposed by JavaFX).
  */
@@ -16,8 +19,12 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         Model model = new Model();
+        List<View> views = new ArrayList<View>();
         View view = new View(stage, 600, 600);
-        Controller controller = new Controller(model, view);
+        View view2 = new View(new Stage(), 400, 400);
+        views.add(view);
+        views.add(view2);
+        Controller controller = new Controller(model, views);
         controller.initSet();
     }
 

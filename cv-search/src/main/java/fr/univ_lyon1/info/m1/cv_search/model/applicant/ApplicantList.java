@@ -1,11 +1,11 @@
-package fr.univ_lyon1.info.m1.cv_search.model;
+package fr.univ_lyon1.info.m1.cv_search.model.applicant;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 /**
- * Wrapper around {@link List<Applicant>} implementing the observer pattern.
+ * Wrapper around {@link List< Applicant >} implementing the observer pattern.
  */
 public class ApplicantList implements Iterable<Applicant> {
 
