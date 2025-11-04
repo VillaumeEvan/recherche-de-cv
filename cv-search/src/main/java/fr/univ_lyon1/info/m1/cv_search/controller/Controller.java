@@ -3,10 +3,7 @@ package fr.univ_lyon1.info.m1.cv_search.controller;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove50Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove60Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.AverageAbove50Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.*;
 import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 
@@ -47,11 +44,7 @@ public class Controller {
      * and binding UI event handlers for skill addition and applicant search.
      */
     public void initSet() {
-        List<SelectionStrategy> strategies = new ArrayList<>(Arrays.asList(
-            new AllAbove50Strategy(),
-            new AverageAbove50Strategy(),
-            new AllAbove60Strategy()
-        ));
+        List<SelectionStrategy> strategies = SelectionStrategyFactory.createAll();
         SelectionStrategy currentStrategy = strategies.getFirst();
         model.setStrategy(currentStrategy);
         for (View view : views) {
