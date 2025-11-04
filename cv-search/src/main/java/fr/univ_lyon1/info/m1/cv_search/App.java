@@ -1,7 +1,6 @@
 package fr.univ_lyon1.info.m1.cv_search;
 
 import fr.univ_lyon1.info.m1.cv_search.controller.Controller;
-import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 import javafx.application.Application;
 import javafx.stage.Stage;

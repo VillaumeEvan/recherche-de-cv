@@ -1,9 +1,7 @@
 package fr.univ_lyon1.info.m1.cv_search.view;
 
-import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.model.Observer;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
-import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
 
 import javafx.event.ActionEvent;
@@ -20,10 +18,8 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Consumer;
 
-import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.SKILL_REMOVED;
 
 /**
  * The {@code View} class represents the graphical user interface of the application.
@@ -143,7 +139,7 @@ public class View implements Observer {
         textField.setOnAction(event);
     }
 
-    public void setOnRemoveSkill(Consumer<String> handler) {
+    public void setOnRemoveSkill(final Consumer<String> handler) {
         this.removeSkillHandler = handler;
     }
 
@@ -174,7 +170,7 @@ public class View implements Observer {
         });
     }
 
-    public void setOnChangeStrategie(Consumer<SelectionStrategy> handler){
+    public void setOnChangeStrategie(final Consumer<SelectionStrategy> handler) {
         this.changeStrategieHandler = handler;
     }
 

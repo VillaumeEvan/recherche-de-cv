@@ -1,20 +1,11 @@
 package fr.univ_lyon1.info.m1.cv_search.controller;
 
-import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
-import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
-import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.facade.FacadeSearch;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.*;
-import fr.univ_lyon1.info.m1.cv_search.model.Model;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategyFactory;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 
-import javafx.scene.control.Button;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-
-import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.*;
 
 /**
  * The {@code Controller} class acts as the link between the {@link Model} and the {@link View}.
@@ -47,7 +38,7 @@ public class Controller {
         SelectionStrategy currentStrategy = strategies.getFirst();
         facade.setStrategyFacade(currentStrategy);
         for (View view : views) {
-            view.setStrategies(strategies, currentStrategy );
+            view.setStrategies(strategies, currentStrategy);
             view.setOnAddSkill(event -> addSkill(view));
             view.setOnSearch(event -> search());
             view.setOnRemoveSkill(this::removeSkill);
@@ -60,7 +51,7 @@ public class Controller {
      * If the input is empty, nothing is added.
      * The skill is also linked to a button allowing its removal.
      */
-    public void addSkill(View view) {
+    public void addSkill(final View view) {
         String skill = view.getNewSkillText();
 
         if (skill.isEmpty()) {
@@ -70,11 +61,29 @@ public class Controller {
         facade.addSkillFacade(skill);
     }
 
-    public void removeSkill(String button) {
+    /**
+     * Removes a skill from the model via the facade layer.
+     * <p>
+     * This method delegates the removal operation to the facade,
+     * which handles the underlying model update and event notifications.
+     * </p>
+     *
+     * @param button the name of the skill to remove
+     */
+    public void removeSkill(final String button) {
         facade.removeSkillFacade(button);
     }
 
-    public void changeStrategy(SelectionStrategy strategy) {
+    /**
+     * Changes the current selection strategy of the model via the facade layer.
+     * <p>
+     * The new {@link SelectionStrategy} determines how applicants are filtered or selected.
+     * This call is forwarded to the facade, which updates the model and notifies observers.
+     * </p>
+     *
+     * @param strategy the new selection strategy to apply
+     */
+    public void changeStrategy(final SelectionStrategy strategy) {
         facade.setStrategyFacade(strategy);
     }
 
