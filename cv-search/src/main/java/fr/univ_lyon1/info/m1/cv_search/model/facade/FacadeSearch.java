@@ -14,7 +14,7 @@ import java.util.List;
  * </p>
  */
 public class FacadeSearch {
-    private Model model;
+    private final Model model;
 
     /**
      * Constructs a new FacadeSearch using the singleton instance of the Model.

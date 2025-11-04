@@ -28,6 +28,7 @@ public final class SelectionStrategyFactory {
             case ALL_ABOVE_50 -> new AllAbove50Strategy();
             case AVERAGE_ABOVE_50 -> new AverageAbove50Strategy();
             case ALL_ABOVE_60 -> new AllAbove60Strategy();
+            case ONE_ABOVE_70 -> new OneAbove70Strategy();
         };
     }
 
@@ -44,5 +45,4 @@ public final class SelectionStrategyFactory {
         }
         return list;
     }
-
 }
