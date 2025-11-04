@@ -1,7 +1,8 @@
 package fr.univ_lyon1.info.m1.cv_search.model.facade;
 
 import fr.univ_lyon1.info.m1.cv_search.model.Model;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 
 import java.util.List;
@@ -66,5 +67,14 @@ public class FacadeSearch {
         for (View view : views) {
             model.addObserver(view);
         }
+    }
+
+    /**
+     * Sets the current experience strategy in the model.
+     *
+     * @param experience the experience strategy to apply
+     */
+    public void setExperienceFacade(final ExperienceStrategy experience) {
+        model.setExperience(experience);
     }
 }

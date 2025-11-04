@@ -5,7 +5,8 @@ import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantListBuilder;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -53,6 +54,7 @@ public final class Model {
     private List<Observer> observers;
     private List<String> skills;
     private SelectionStrategy strategy;
+    private ExperienceStrategy experience;
 
     /**
      * Returns the list of all applicants managed by this model.
@@ -74,9 +76,9 @@ public final class Model {
      * strategy, or an empty string otherwise
      */
     public String getAverage(final Applicant applicant, final SelectionStrategy selection,
-                             final List<String> skills) {
+                             final ExperienceStrategy experience, final List<String> skills) {
         String text = "";
-        if (selection.strategy(applicant, skills)) {
+        if (selection.strategy(applicant, skills) && experience.strategy(applicant, skills)) {
             int sum = 0;
 
             for (String skill : skills) {
@@ -97,6 +99,16 @@ public final class Model {
     public void setStrategy(final SelectionStrategy strategy) {
         this.strategy = strategy;
         notifyObservers(new Event(EventType.STRATEGY_CHANGED, strategy));
+    }
+
+    /**
+     * Updates the current experience strategy and notifies all observers.
+     *
+     * @param experience the new experience strategy to set
+     */
+    public void setExperience(final ExperienceStrategy experience) {
+        this.experience = experience;
+        notifyObservers(new Event(EventType.EXPERIENCE_CHANGED, experience));
     }
 
     /**
@@ -153,7 +165,7 @@ public final class Model {
         StringBuilder texts = new StringBuilder();
         for (Applicant applicant : applicants) {
             if (!skills.isEmpty()) {
-                String text = getAverage(applicant, strategy, skills);
+                String text = getAverage(applicant, strategy, experience, skills);
                 if (!text.isEmpty()) {
                     texts.append(text).append("\n");
                 }

@@ -1,8 +1,10 @@
 package fr.univ_lyon1.info.m1.cv_search.controller;
 
 import fr.univ_lyon1.info.m1.cv_search.model.facade.FacadeSearch;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategyFactory;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategyFactory;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategyFactory;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 
 import java.util.List;
@@ -35,15 +37,22 @@ public class Controller {
      */
     public void initSet() {
         List<SelectionStrategy> strategies = SelectionStrategyFactory.createAll();
+        List<ExperienceStrategy> experiences = ExperienceStrategyFactory.createAll();
         SelectionStrategy currentStrategy = strategies.getFirst();
+        ExperienceStrategy currentExperience = experiences.getFirst();
+
         facade.setStrategyFacade(currentStrategy);
+        facade.setExperienceFacade(currentExperience);
         for (View view : views) {
             view.setStrategies(strategies, currentStrategy);
+            view.setExperienceBox(experiences, currentExperience);
             view.setOnAddSkill(event -> addSkill(view));
             view.setOnSearch(event -> search());
             view.setOnRemoveSkill(this::removeSkill);
             view.setOnChangeStrategie(this::changeStrategy);
+            view.setOnChangeExperience(this::changeExperience);
         }
+
     }
 
     /**
@@ -85,6 +94,21 @@ public class Controller {
      */
     public void changeStrategy(final SelectionStrategy strategy) {
         facade.setStrategyFacade(strategy);
+    }
+
+    /**
+     * Changes the current experience strategy used by the model via the facade.
+     * <p>
+     * This method updates the strategy that determines how applicants are filtered
+     * based on their years of experience for the selected skills. The change is
+     * delegated to the {@link FacadeSearch}, which will handle the update and
+     * notify any observers of the change.
+     * </p>
+     *
+     * @param experience the new {@link ExperienceStrategy} to apply
+     */
+    public void changeExperience(final ExperienceStrategy experience) {
+        facade.setExperienceFacade(experience);
     }
 
     /**

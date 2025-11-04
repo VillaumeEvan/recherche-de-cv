@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.cv_search.model.strategy;
 
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.OneAbove70Strategy;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

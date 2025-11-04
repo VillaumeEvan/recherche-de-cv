@@ -55,6 +55,26 @@ public class ApplicantBuilder {
             a.setSkill(skill, value);
         }
 
+        Map<String, Map<String, Object>> experiences =
+                (Map<String, Map<String, Object>>) map.get("experience");
+
+        if (experiences != null) {
+            for (Map<String, Object> job : experiences.values()) {
+                int start = (int) job.get("start");
+                int end = (int) job.get("end");
+                int years = end - start;
+
+                java.util.List<String> keywords = (java.util.List<String>) job.get("keywords");
+
+                for (String skill : keywords) {
+                    int current = a.getYear(skill);
+                    a.setYear(skill, current + years);
+                }
+            }
+        }
+
+
+
         return a;
     }
 }

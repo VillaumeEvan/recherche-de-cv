@@ -2,7 +2,8 @@ package fr.univ_lyon1.info.m1.cv_search.view;
 
 import fr.univ_lyon1.info.m1.cv_search.model.Observer;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -37,12 +38,14 @@ public class View implements Observer {
     private Button searchButton;
     private TextField textField;
     private ComboBox<SelectionStrategy> strategyBox;
+    private ComboBox<ExperienceStrategy> experienceBox;
 
     private Consumer<String> removeSkillHandler;
     private Consumer<SelectionStrategy> changeStrategieHandler;
+    private Consumer<ExperienceStrategy> changeExperienceHandler;
 
     /**
-     * Updates the view when the observed {@link Model} changes.
+     * Updates the view when the observed {@link } changes.
      *
      * @param event the model instance that triggered the update
      */
@@ -72,6 +75,10 @@ public class View implements Observer {
                 clearResultBox();
                 addResultBox((String) event.getData());
             }
+            case EXPERIENCE_CHANGED -> {
+                ExperienceStrategy newExperience = (ExperienceStrategy) event.getData();
+                experienceBox.setValue(newExperience);
+            }
             default -> {
             }
         }
@@ -93,6 +100,7 @@ public class View implements Observer {
         root.getChildren().add(createNewSkillWidget());
         root.getChildren().add(createCurrentSearchSkillsWidget());
         root.getChildren().add(createStrategyWidget());
+        root.getChildren().add(createExperienceWidget());
         root.getChildren().add(createSearchWidget());
         root.getChildren().add(createResultsWidget());
 
@@ -170,8 +178,30 @@ public class View implements Observer {
         });
     }
 
+    /**
+     * Sets the experience strategy dropdown with available strategies and a default value.
+     *
+     * @param experiences list of available experience strategies
+     * @param defaultExperience strategy selected by default
+     */
+    public void setExperienceBox(final List<ExperienceStrategy> experiences,
+                                 final ExperienceStrategy defaultExperience) {
+        experienceBox.getItems().addAll(experiences);
+        experienceBox.setValue(defaultExperience);
+
+        experienceBox.setOnAction(event -> {
+            if (changeExperienceHandler != null) {
+                changeExperienceHandler.accept(experienceBox.getValue());
+            }
+        });
+    }
+
     public void setOnChangeStrategie(final Consumer<SelectionStrategy> handler) {
         this.changeStrategieHandler = handler;
+    }
+
+    public void setOnChangeExperience(final Consumer<ExperienceStrategy> handler) {
+        this.changeExperienceHandler = handler;
     }
 
     /**
@@ -249,6 +279,11 @@ public class View implements Observer {
     private Node createStrategyWidget() {
         strategyBox = new ComboBox<>();
         return new HBox(new Label("Strategy:"), strategyBox);
+    }
+
+    private Node createExperienceWidget() {
+        experienceBox = new ComboBox<>();
+        return new HBox(new Label("Experience:"), experienceBox);
     }
 
     /**

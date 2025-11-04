@@ -1,26 +1,27 @@
-package fr.univ_lyon1.info.m1.cv_search.model.strategy;
+package fr.univ_lyon1.info.m1.cv_search.model.strategy.skill;
 
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
 
 import java.util.List;
 
 /**
- * Implements 'one >= 70' strategy.
+ * Implements 'All >= 60' strategy.
  */
-public class OneAbove70Strategy implements SelectionStrategy {
+public class AllAbove60Strategy implements SelectionStrategy {
 
     @Override
     public boolean strategy(final Applicant applicant, final List<String> skills) {
         for (String skill : skills) {
-            if (applicant.getSkill(skill) >= 70) {
-                return true;
+            if (applicant.getSkill(skill) < 60) {
+                return false;
             }
         }
-        return false;
+
+        return true;
     }
 
     @Override
     public String toString() {
-        return "One >= 70";
+        return "All >= 60";
     }
 }

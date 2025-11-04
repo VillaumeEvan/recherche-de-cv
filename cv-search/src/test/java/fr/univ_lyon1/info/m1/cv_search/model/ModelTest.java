@@ -3,7 +3,8 @@ package fr.univ_lyon1.info.m1.cv_search.model;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove50Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.AboveOneYear;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.AllAbove50Strategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -58,8 +59,11 @@ class ModelTest {
         a.setName("Alice");
         a.setSkill("Java", 80);
         a.setSkill("Python", 60);
+        a.setYear("Java", 3);
+        a.setYear("Python", 5);
 
-        String result = model.getAverage(a, new AllAbove50Strategy(), List.of("Java", "Python"));
+        String result = model.getAverage(a, new AllAbove50Strategy(),
+                new AboveOneYear(), List.of("Java", "Python"));
         assertTrue(result.contains("Alice"));
         assertTrue(result.contains("70.0"));
     }

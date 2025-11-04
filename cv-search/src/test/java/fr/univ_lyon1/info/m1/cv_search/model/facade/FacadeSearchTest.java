@@ -1,7 +1,7 @@
 package fr.univ_lyon1.info.m1.cv_search.model.facade;
 
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.AllAbove50Strategy;
-import fr.univ_lyon1.info.m1.cv_search.model.strategy.SelectionStrategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.AllAbove50Strategy;
+import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
 import javafx.application.Platform;
 import javafx.stage.Stage;
