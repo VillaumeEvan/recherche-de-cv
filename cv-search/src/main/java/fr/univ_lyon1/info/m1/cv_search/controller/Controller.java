@@ -23,16 +23,15 @@ import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.*;
 public class Controller {
 
     private final Model model;
-    private List<View> views;
+    private final List<View> views;
 
     /**
      * Creates a new Controller with the given model and view.
      *
-     * @param model the application model containing the data
      * @param views  the view managing the UI
      */
-    public Controller(final Model model, final List<View> views) {
-        this.model = model;
+    public Controller(final List<View> views) {
+        this.model = Model.getInstance();
         this.views = views;
         for (View view : views) {
             model.addObserver(view);

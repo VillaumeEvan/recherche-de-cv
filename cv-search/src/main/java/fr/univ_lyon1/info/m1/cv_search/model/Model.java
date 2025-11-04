@@ -20,9 +20,24 @@ import java.util.List;
  */
 public class Model {
 
-    private ApplicantList applicants = new ApplicantListBuilder(new File(".")).build();
-    private List<Observer> observers = new ArrayList<>();
-    private List<String> skills = new ArrayList<>();
+    private static Model instance;
+
+    public static Model getInstance() {
+        if (instance == null) {
+            instance = new Model();
+        }
+        return instance;
+    };
+
+    private Model() {
+        applicants = new ApplicantListBuilder(new File(".")).build();
+        observers = new ArrayList<>();
+        skills = new ArrayList<>();
+    }
+
+    private ApplicantList applicants;
+    private List<Observer> observers;
+    private List<String> skills;
     private SelectionStrategy strategy ;
 
     public ApplicantList getApplicants() {
