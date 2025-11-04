@@ -55,11 +55,9 @@ public class View implements Observer {
         switch (event.getType()) {
 
             case SKILL_ADDED -> {
-                System.out.println("SKILL ADDED");
                 addSkillButton((String) event.getData());
             }
             case SKILL_REMOVED -> {
-                System.out.println("SKILL REMOVED");
                 String skillName = (String) event.getData();
                 Button removeButton = new Button();
                 for (Node node : searchSkillsBox.getChildren()) {
@@ -71,7 +69,6 @@ public class View implements Observer {
                 removeSkillButton(removeButton);
             }
             case STRATEGY_CHANGED -> {
-                System.out.println("STRATEGY CHANGED");
                 SelectionStrategy newStrategy = (SelectionStrategy) event.getData();
                 strategyBox.setValue(newStrategy);
             }
@@ -80,7 +77,6 @@ public class View implements Observer {
                 addResultBox((String) event.getData());
             }
             default -> {
-                System.out.println("default");
             }
         }
     }

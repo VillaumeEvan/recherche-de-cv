@@ -3,6 +3,7 @@ package fr.univ_lyon1.info.m1.cv_search.controller;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
+import fr.univ_lyon1.info.m1.cv_search.model.facade.FacadeSearch;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.*;
 import fr.univ_lyon1.info.m1.cv_search.model.Model;
 import fr.univ_lyon1.info.m1.cv_search.view.View;
@@ -22,7 +23,7 @@ import static fr.univ_lyon1.info.m1.cv_search.model.event.EventType.*;
  */
 public class Controller {
 
-    private final Model model;
+    private final FacadeSearch facade;
     private final List<View> views;
 
     /**
@@ -31,11 +32,10 @@ public class Controller {
      * @param views  the view managing the UI
      */
     public Controller(final List<View> views) {
-        this.model = Model.getInstance();
+        this.facade = new FacadeSearch();
         this.views = views;
-        for (View view : views) {
-            model.addObserver(view);
-        }
+        facade.addObserverFacade(views);
+
     }
 
     /**
@@ -45,7 +45,7 @@ public class Controller {
     public void initSet() {
         List<SelectionStrategy> strategies = SelectionStrategyFactory.createAll();
         SelectionStrategy currentStrategy = strategies.getFirst();
-        model.setStrategy(currentStrategy);
+        facade.setStrategyFacade(currentStrategy);
         for (View view : views) {
             view.setStrategies(strategies, currentStrategy );
             view.setOnAddSkill(event -> addSkill(view));
@@ -67,15 +67,15 @@ public class Controller {
             return;
         }
 
-        model.addSkill(skill);
+        facade.addSkillFacade(skill);
     }
 
     public void removeSkill(String button) {
-        model.removeSkill(button);
+        facade.removeSkillFacade(button);
     }
 
     public void changeStrategy(SelectionStrategy strategy) {
-        model.setStrategy(strategy);
+        facade.setStrategyFacade(strategy);
     }
 
     /**
@@ -85,6 +85,6 @@ public class Controller {
      * of each matching applicant.
      */
     public void search() {
-        model.search();
+        facade.searchFacade();
     }
 }
