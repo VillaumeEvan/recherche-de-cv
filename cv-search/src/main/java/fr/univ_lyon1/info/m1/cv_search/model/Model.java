@@ -3,6 +3,7 @@ package fr.univ_lyon1.info.m1.cv_search.model;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantList;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.ApplicantListBuilder;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Works;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
@@ -10,7 +11,10 @@ import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Comparator;
 
 /**
  * The {@code Model} class represents the data part of the application in an MVC architecture.
@@ -75,7 +79,7 @@ public final class Model {
      * @return a string containing the applicant's name and average score if they match the
      * strategy, or an empty string otherwise
      */
-    public String getAverage(final Applicant applicant, final SelectionStrategy selection,
+    public String getAverage2(final Applicant applicant, final SelectionStrategy selection,
                              final ExperienceStrategy experience, final List<String> skills) {
         String text = "";
         if (selection.strategy(applicant, skills) && experience.strategy(applicant, skills)) {
@@ -90,6 +94,37 @@ public final class Model {
         }
         return text;
     }
+
+    public ApplicantResult getAverage(final Applicant applicant, final SelectionStrategy selection,
+                             final ExperienceStrategy experience, final List<String> skills) {
+        String text = "";
+        double avg = 0;
+        if (selection.strategy(applicant, skills) && experience.strategy(applicant, skills)) {
+            int sum = 0;
+
+            for (String skill : skills) {
+                sum += applicant.getSkill(skill);
+            }
+
+            avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
+            text = "\n" + applicant.getName() + " (Avg : " + avg + ") :";
+            for (Works work : applicant.getWorks()) {
+                List<String> matchingSkills = new ArrayList<>();
+                for (String skill : work.getSkill()) {
+                    if (skills.contains(skill)) {
+                        matchingSkills.add(skill);
+                    }
+                }
+                if (!matchingSkills.isEmpty()) {
+                    int years = work.getYears();
+                    text += "\n     - " + work.getCorp() + " : " + years + " years (" + String.join(",", matchingSkills) + ")";
+                }
+            }
+        }
+
+        return new ApplicantResult(text,avg);
+    }
+
 
     /**
      * Sets the selection strategy used by the model and notifies observers of the change.
@@ -163,14 +198,23 @@ public final class Model {
      */
     public void search() {
         StringBuilder texts = new StringBuilder();
+        Map<Double,String> map = new HashMap<>();
         for (Applicant applicant : applicants) {
             if (!skills.isEmpty()) {
-                String text = getAverage(applicant, strategy, experience, skills);
-                if (!text.isEmpty()) {
-                    texts.append(text).append("\n");
-                }
+                ApplicantResult applicantResult = getAverage(applicant, strategy, experience, skills);
+                String text = applicantResult.getText();
+                map.put(applicantResult.getAverage(),text);
             }
         }
+        List<Double> keys = new ArrayList<>(map.keySet());
+        keys.sort(Comparator.reverseOrder());
+        for (int i=0;i<keys.size();i++) {
+            String text = map.get(keys.get(i));
+            if (!text.isEmpty()) {
+                texts.append(text).append("\n");
+            }
+        }
+
         notifyObservers(new Event(EventType.SEARCH, texts.toString()));
     }
 

@@ -3,6 +3,7 @@ skills:
   c: 40
   c++: 70
   java: 50
+  python: 90
 experience:
   UCBL:
     start: 2004
@@ -12,3 +13,4 @@ experience:
       - c
       - c++
       - java
+      - python

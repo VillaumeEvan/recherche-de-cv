@@ -3,6 +3,7 @@ skills:
   c: 90
   c++: 70
   java: 50
+  python: 50
 experience:
   Google:
     start: 2005
@@ -15,5 +16,7 @@ experience:
     start: 2010
     end: 2021
     keywords:
-      - Python
+      - python
       - PHP
+      - java
+

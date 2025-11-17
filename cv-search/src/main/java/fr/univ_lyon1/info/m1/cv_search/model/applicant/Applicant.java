@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.cv_search.model.applicant;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -11,7 +12,7 @@ public class Applicant {
     private Map<String, Integer> skills = new HashMap<>();
     private String name;
     private Map<String, Integer> years = new HashMap<>();
-
+    private List<Works> works;
     /**
      * Get the score for a given skill.
      */
@@ -66,5 +67,13 @@ public class Applicant {
      */
     public void setYear(final String skill, final int value) {
         years.put(skill, value);
+    }
+
+    public List<Works> getWorks() {
+        return works;
+    }
+
+    public void setWorks(final List<Works> works) {
+        this.works = works;
     }
 }

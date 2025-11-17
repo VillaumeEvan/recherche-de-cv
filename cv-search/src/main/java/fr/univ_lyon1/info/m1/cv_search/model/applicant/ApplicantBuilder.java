@@ -3,6 +3,8 @@ package fr.univ_lyon1.info.m1.cv_search.model.applicant;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import org.yaml.snakeyaml.Yaml;
@@ -58,22 +60,29 @@ public class ApplicantBuilder {
         Map<String, Map<String, Object>> experiences =
                 (Map<String, Map<String, Object>>) map.get("experience");
 
-        if (experiences != null) {
-            for (Map<String, Object> job : experiences.values()) {
-                int start = (int) job.get("start");
-                int end = (int) job.get("end");
-                int years = end - start;
+        List<Works> works = new ArrayList<>();
 
-                java.util.List<String> keywords = (java.util.List<String>) job.get("keywords");
+        for (Map.Entry<String, Map<String, Object>> entry : experiences.entrySet()) {
+            String company = entry.getKey();  // "Google", "Facebook"
+            Map<String, Object> job = entry.getValue();
 
-                for (String skill : keywords) {
-                    int current = a.getYear(skill);
-                    a.setYear(skill, current + years);
-                }
+            int start = (int) job.get("start");
+            int end = (int) job.get("end");
+            int years = end - start;
+
+            List<String> keywords = (List<String>) job.get("keywords");
+
+            // Ajouter dans works
+            works.add(new Works(company, keywords, years));
+
+            // Mettre à jour les années des compétences
+            for (String skill : keywords) {
+                int current = a.getYear(skill);
+                a.setYear(skill, current + years);
             }
         }
 
-
+        a.setWorks(works);
 
         return a;
     }
