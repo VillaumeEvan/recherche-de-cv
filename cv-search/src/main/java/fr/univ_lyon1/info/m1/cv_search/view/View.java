@@ -7,6 +7,7 @@ import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -58,14 +59,19 @@ public class View implements Observer {
             }
             case SKILL_REMOVED -> {
                 String skillName = (String) event.getData();
-                Button removeButton = new Button();
+                HBox removeBox = new HBox();
                 for (Node node : searchSkillsBox.getChildren()) {
-                    if (node instanceof Button button && button.getText().equals(skillName)) {
-                        removeButton = (Button) node;
+                    if (node instanceof HBox box) {
+                        for (Node child : box.getChildren()) {
+                            if (child instanceof Label label && label.getText().equals(skillName)) {
+                                removeBox = (HBox) node;
+                            }
+                        }
                     }
+
                 }
 
-                removeSkillButton(removeButton);
+                removeSkillButton(removeBox);
             }
             case STRATEGY_CHANGED -> {
                 SelectionStrategy newStrategy = (SelectionStrategy) event.getData();
@@ -116,14 +122,29 @@ public class View implements Observer {
      * @param skillName     the name of the skill to display
      */
     public void addSkillButton(final String skillName) {
-        Button skillButton = new Button(skillName);
-        skillButton.setOnAction(e -> {
+        HBox box = new HBox();
+        box.setAlignment(Pos.BASELINE_CENTER);
+        box.setStyle("-fx-padding: 2;"
+                + "-fx-border-style: solid inside;"
+                + "-fx-border-width: 1;"
+                + "-fx-border-insets: 5;"
+                + "-fx-border-radius: 5;"
+                + "-fx-border-color: black;"
+        );
+
+        Label label = new Label(skillName);
+
+        Button button = new Button("x");
+
+        button.setOnAction(e -> {
             if (removeSkillHandler != null) {
-                removeSkillHandler.accept(skillButton.getText());
+                removeSkillHandler.accept(label.getText());
             }
         });
 
-        searchSkillsBox.getChildren().add(skillButton);
+        box.getChildren().addAll(label, button);
+
+        searchSkillsBox.getChildren().add(box);
         textField.setText("");
         textField.requestFocus();
     }
@@ -131,10 +152,10 @@ public class View implements Observer {
     /**
      * Removes a skill button from the search skills box.
      *
-     * @param skillButton the button to remove
+     * @param boxButton the button to remove
      */
-    public void removeSkillButton(final Button skillButton) {
-        searchSkillsBox.getChildren().remove(skillButton);
+    public void removeSkillButton(final HBox boxButton) {
+        searchSkillsBox.getChildren().remove(boxButton);
     }
 
     /**
