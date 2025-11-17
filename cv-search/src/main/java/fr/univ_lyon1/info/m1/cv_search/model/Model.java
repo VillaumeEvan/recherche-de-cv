@@ -95,6 +95,16 @@ public final class Model {
         return text;
     }
 
+    /**
+     * Computes the average skill score of an applicant based on the given
+     * selection and experience strategies, and returns a formatted result.
+     *
+     * @param applicant the applicant to evaluate
+     * @param selection the selection strategy to apply
+     * @param experience the experience strategy to apply
+     * @param skills the list of skills to consider
+     * @return an ApplicantResult containing the formatted text and average score
+     */
     public ApplicantResult getAverage(final Applicant applicant, final SelectionStrategy selection,
                              final ExperienceStrategy experience, final List<String> skills) {
         String text = "";
@@ -117,12 +127,13 @@ public final class Model {
                 }
                 if (!matchingSkills.isEmpty()) {
                     int years = work.getYears();
-                    text += "\n     - " + work.getCorp() + " : " + years + " years (" + String.join(",", matchingSkills) + ")";
+                    text += "\n     - " + work.getCorp() + " : " + years + " years ("
+                            + String.join(",", matchingSkills) + ")";
                 }
             }
         }
 
-        return new ApplicantResult(text,avg);
+        return new ApplicantResult(text, avg);
     }
 
 
@@ -198,17 +209,18 @@ public final class Model {
      */
     public void search() {
         StringBuilder texts = new StringBuilder();
-        Map<Double,String> map = new HashMap<>();
+        Map<Double, String> map = new HashMap<>();
         for (Applicant applicant : applicants) {
             if (!skills.isEmpty()) {
-                ApplicantResult applicantResult = getAverage(applicant, strategy, experience, skills);
+                ApplicantResult applicantResult =
+                        getAverage(applicant, strategy, experience, skills);
                 String text = applicantResult.getText();
-                map.put(applicantResult.getAverage(),text);
+                map.put(applicantResult.getAverage(), text);
             }
         }
         List<Double> keys = new ArrayList<>(map.keySet());
         keys.sort(Comparator.reverseOrder());
-        for (int i=0;i<keys.size();i++) {
+        for (int i = 0; i < keys.size(); i++) {
             String text = map.get(keys.get(i));
             if (!text.isEmpty()) {
                 texts.append(text).append("\n");

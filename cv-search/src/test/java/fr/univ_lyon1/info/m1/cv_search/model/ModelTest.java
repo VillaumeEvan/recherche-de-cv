@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.cv_search.model;
 
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Works;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.event.EventType;
 import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
@@ -8,6 +9,7 @@ import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.AllAbove50Strategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -62,8 +64,17 @@ class ModelTest {
         a.setYear("Java", 3);
         a.setYear("Python", 5);
 
-        String result = model.getAverage(a, new AllAbove50Strategy(),
-                new AboveOneYear(), List.of("Java", "Python"));
+        List<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        Works work = new Works("Google", list, 10);
+        List<Works> works = new ArrayList<>();
+        works.add(work);
+        a.setWorks(works);
+
+        String result = String.valueOf(model.getAverage(a, new AllAbove50Strategy(),
+                new AboveOneYear(), List.of("Java", "Python")).getText());
+
         assertTrue(result.contains("Alice"));
         assertTrue(result.contains("70.0"));
     }
