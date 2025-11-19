@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Comparator;
 
 /**
  * The {@code Model} class represents the data part of the application in an MVC architecture.
@@ -203,31 +202,31 @@ public final class Model {
     /**
      * Performs a search using the current {@link SelectionStrategy} and the selected skills.
      * <p>
-     * The result is a text containing the names and average scores of all matching applicants,
+     * The result is a List containing the names and average scores of all matching applicants,
      * which is then sent to all observers as an event.
      * </p>
      */
     public void search() {
-        StringBuilder texts = new StringBuilder();
-        Map<Double, String> map = new HashMap<>();
+        Map<Double, ApplicantResult> map = new HashMap<>();
+        List<ApplicantResult> note = new ArrayList<>();
+        List<ApplicantResult> results = new ArrayList<>();
         for (Applicant applicant : applicants) {
             if (!skills.isEmpty()) {
                 ApplicantResult applicantResult =
                         getAverage(applicant, strategy, experience, skills);
-                String text = applicantResult.getText();
-                map.put(applicantResult.getAverage(), text);
+                if (!applicantResult.getText().isEmpty()) {
+                    results.add(applicantResult);
+                }
             }
         }
-        List<Double> keys = new ArrayList<>(map.keySet());
-        keys.sort(Comparator.reverseOrder());
-        for (int i = 0; i < keys.size(); i++) {
-            String text = map.get(keys.get(i));
-            if (!text.isEmpty()) {
-                texts.append(text).append("\n");
+        results.sort((a, b) -> Double.compare(b.getAverage(), a.getAverage()));
+        for (ApplicantResult res : results) {
+            if (!res.getText().isEmpty()) {
+                note.add(res);
             }
         }
 
-        notifyObservers(new Event(EventType.SEARCH, texts.toString()));
+        notifyObservers(new Event(EventType.SEARCH, note));
     }
 
     /**

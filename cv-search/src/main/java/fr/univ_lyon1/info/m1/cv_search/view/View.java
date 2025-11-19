@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.cv_search.view;
 
+import fr.univ_lyon1.info.m1.cv_search.model.ApplicantResult;
 import fr.univ_lyon1.info.m1.cv_search.model.Observer;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
@@ -79,7 +80,7 @@ public class View implements Observer {
             }
             case SEARCH -> {
                 clearResultBox();
-                addResultBox((String) event.getData());
+                addResultBox((List<ApplicantResult>) event.getData());
             }
             case EXPERIENCE_CHANGED -> {
                 ExperienceStrategy newExperience = (ExperienceStrategy) event.getData();
@@ -266,12 +267,30 @@ public class View implements Observer {
     }
 
     /**
-     * Adds a new result (applicant) to the results box.
+     * Displays a list of applicant results in the results box.
+     * Each applicant is shown in a label colored by score:
+     * green ≥70, orange ≥50, red <50.
      *
-     * @param text the text to display for the applicant
+     * @param result list of {@link ApplicantResult} to display
      */
-    public void addResultBox(final String text) {
-        resultBox.getChildren().add(new Label(text));
+    public void addResultBox(final List<ApplicantResult> result) {
+
+        for (ApplicantResult r : result) {
+            Label label = new Label(r.getText());
+            Double score = r.getAverage();
+
+            // Couleur selon la note
+            if (score >= 70) {
+                label.setStyle("-fx-text-fill: green; -fx-font-weight: bold;");
+            } else if (score >= 50) {
+                label.setStyle("-fx-text-fill: orange;");
+            } else {
+                label.setStyle("-fx-text-fill: red;");
+            }
+
+            resultBox.getChildren().add(label);
+        }
+
     }
 
     /**
