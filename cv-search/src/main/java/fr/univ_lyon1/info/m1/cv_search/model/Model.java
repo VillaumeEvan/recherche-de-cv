@@ -53,9 +53,9 @@ public final class Model {
         skills = new ArrayList<>();
     }
 
-    private ApplicantList applicants;
-    private List<Observer> observers;
-    private List<String> skills;
+    private final ApplicantList applicants;
+    private final List<Observer> observers;
+    private final List<String> skills;
     private SelectionStrategy strategy;
     private ExperienceStrategy experience;
 
@@ -68,31 +68,7 @@ public final class Model {
         return applicants;
     }
 
-    /**
-     * Computes the average value of an applicant's skills if they match the given selection
-     * strategy.
-     *
-     * @param applicant the applicant whose skills are evaluated
-     * @param selection the strategy used to determine if the applicant should be considered
-     * @param skills    the list of skill names to compute the average from
-     * @return a string containing the applicant's name and average score if they match the
-     * strategy, or an empty string otherwise
-     */
-    public String getAverage2(final Applicant applicant, final SelectionStrategy selection,
-                             final ExperienceStrategy experience, final List<String> skills) {
-        String text = "";
-        if (selection.strategy(applicant, skills) && experience.strategy(applicant, skills)) {
-            int sum = 0;
 
-            for (String skill : skills) {
-                sum += applicant.getSkill(skill);
-            }
-
-            double avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
-            text = applicant.getName() + " (Avg : " + avg + ")";
-        }
-        return text;
-    }
 
     /**
      * Computes the average skill score of an applicant based on the given
@@ -132,7 +108,9 @@ public final class Model {
             }
         }
 
-        return new ApplicantResult(text, avg);
+        Map<String, Integer> skillValues = applicant.getSkills();
+
+        return new ApplicantResult(text, avg, skillValues);
     }
 
 

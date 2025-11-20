@@ -9,18 +9,23 @@ import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
+import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.chart.PieChart;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 
@@ -275,7 +280,14 @@ public class View implements Observer {
      */
     public void addResultBox(final List<ApplicantResult> result) {
 
+        VBox box = new VBox();
+
         for (ApplicantResult r : result) {
+            HBox personBox = new HBox();
+            personBox.setSpacing(5);
+            personBox.setStyle("-fx-border-color: black;");
+
+            VBox textBox = new VBox();
             Label label = new Label(r.getText());
             Double score = r.getAverage();
 
@@ -288,8 +300,36 @@ public class View implements Observer {
                 label.setStyle("-fx-text-fill: red;");
             }
 
-            resultBox.getChildren().add(label);
+            textBox.getChildren().add(label);
+            textBox.setAlignment(Pos.CENTER);
+
+            VBox diagramBox = new VBox();
+            PieChart chart = new PieChart();
+
+            Map<String, Integer> skillMap = r.getSkillsValues();
+
+            for (Map.Entry<String, Integer> entry : skillMap.entrySet()) {
+                chart.getData().add(new PieChart.Data(entry.getKey(), entry.getValue()));
+            }
+
+            chart.setPrefSize(200, 200);
+            chart.setLabelsVisible(false);
+            chart.setLabelLineLength(10);
+            chart.setLegendSide(Side.LEFT);
+            HBox.setHgrow(diagramBox, Priority.ALWAYS);
+            diagramBox.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+            chart.setMaxSize(Double.MAX_VALUE / 2, Double.MAX_VALUE / 2);
+
+            diagramBox.getChildren().add(chart);
+
+            personBox.getChildren().addAll(textBox, diagramBox);
+
+            box.getChildren().add(personBox);
         }
+
+        ScrollPane scrollPane = new ScrollPane(box);
+        scrollPane.setFitToWidth(true);
+        resultBox.getChildren().add(scrollPane);
 
     }
 

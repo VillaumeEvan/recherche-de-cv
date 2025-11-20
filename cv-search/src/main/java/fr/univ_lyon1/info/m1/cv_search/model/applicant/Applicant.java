@@ -13,6 +13,11 @@ public class Applicant {
     private String name;
     private Map<String, Integer> years = new HashMap<>();
     private List<Works> works;
+
+    public Map<String, Integer> getSkills() {
+        return skills;
+    }
+
     /**
      * Get the score for a given skill.
      */

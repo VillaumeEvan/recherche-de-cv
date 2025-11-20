@@ -1,0 +1,16 @@
+name: Lenny Gmatic
+skills:
+  c: 50
+  c++: 80
+  java: 50
+  python: 10
+experience:
+  UCBL:
+    start: 2002
+    end: 2021
+    keywords:
+      - c
+      - c++
+      - java
+      - python
+      - go
