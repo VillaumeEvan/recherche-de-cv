@@ -208,6 +208,13 @@ public final class Model {
     }
 
     /**
+     * Notifies all observers that the theme should be changed.
+     */
+    public void changeTheme() {
+        notifyObservers(new Event(EventType.CHANGE_THEME, null));
+    }
+
+    /**
      * Notifies all registered observers that the state of the model has changed.
      * <p>
      * This will trigger each observer's {@code update} method,

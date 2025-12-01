@@ -51,6 +51,7 @@ public class Controller {
             view.setOnRemoveSkill(this::removeSkill);
             view.setOnChangeStrategie(this::changeStrategy);
             view.setOnChangeExperience(this::changeExperience);
+            view.setDarkMode(event -> changeTheme());
         }
 
     }
@@ -119,5 +120,12 @@ public class Controller {
      */
     public void search() {
         facade.searchFacade();
+    }
+
+    /**
+     * Requests a theme change through the facade.
+     */
+    public void changeTheme() {
+        facade.changeThemeFacade();
     }
 }

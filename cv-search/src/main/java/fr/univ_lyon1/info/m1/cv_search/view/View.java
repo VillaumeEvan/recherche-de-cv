@@ -43,9 +43,14 @@ public class View implements Observer {
     private VBox resultBox;
     private Button submitButton;
     private Button searchButton;
+    private Button themeButton;
     private TextField textField;
     private ComboBox<SelectionStrategy> strategyBox;
     private ComboBox<ExperienceStrategy> experienceBox;
+    private boolean darkMode = false;
+    private Scene scene;
+
+
 
     private Consumer<String> removeSkillHandler;
     private Consumer<SelectionStrategy> changeStrategieHandler;
@@ -91,6 +96,9 @@ public class View implements Observer {
                 ExperienceStrategy newExperience = (ExperienceStrategy) event.getData();
                 experienceBox.setValue(newExperience);
             }
+            case CHANGE_THEME -> {
+                setTheme(scene);
+            }
             default -> {
             }
         }
@@ -107,17 +115,35 @@ public class View implements Observer {
     public View(final Stage stage, final int width, final int height) {
         // Name of window
         stage.setTitle("Search for CV");
-        VBox root = new VBox();
+        VBox root = new VBox(10);
 
-        root.getChildren().add(createNewSkillWidget());
-        root.getChildren().add(createCurrentSearchSkillsWidget());
-        root.getChildren().add(createStrategyWidget());
-        root.getChildren().add(createExperienceWidget());
+        root.getChildren().add(createDarkModeButton());
+
+        HBox searchSkillsBox = new HBox(20);
+        searchSkillsBox.setAlignment(Pos.CENTER);
+
+
+        VBox skillBox = new VBox(10);
+        skillBox.getStyleClass().add("vbox");
+
+        skillBox.getChildren().add(createNewSkillWidget());
+        skillBox.getChildren().add(createCurrentSearchSkillsWidget());
+
+        VBox selectionBox = new VBox(30);
+        selectionBox.getStyleClass().add("vbox");
+
+        selectionBox.getChildren().add(createStrategyWidget());
+        selectionBox.getChildren().add(createExperienceWidget());
+
+        searchSkillsBox.getChildren().addAll(skillBox, selectionBox);
+
+        root.getChildren().add(searchSkillsBox);
         root.getChildren().add(createSearchWidget());
         root.getChildren().add(createResultsWidget());
 
         // Everything's ready: add it to the scene and display it
-        Scene scene = new Scene(root, width, height);
+        scene = new Scene(root, width, height);
+        setTheme(scene);
         stage.setScene(scene);
         stage.show();
     }
@@ -130,13 +156,8 @@ public class View implements Observer {
     public void addSkillButton(final String skillName) {
         HBox box = new HBox();
         box.setAlignment(Pos.BASELINE_CENTER);
-        box.setStyle("-fx-padding: 2;"
-                + "-fx-border-style: solid inside;"
-                + "-fx-border-width: 1;"
-                + "-fx-border-insets: 5;"
-                + "-fx-border-radius: 5;"
-                + "-fx-border-color: black;"
-        );
+        box.getStyleClass().add("hbox");
+
 
         Label label = new Label(skillName);
 
@@ -292,9 +313,9 @@ public class View implements Observer {
             Double score = r.getAverage();
 
             // Couleur selon la note
-            if (score >= 70) {
+            if (score >= 75) {
                 label.setStyle("-fx-text-fill: green; -fx-font-weight: bold;");
-            } else if (score >= 50) {
+            } else if (score >= 65) {
                 label.setStyle("-fx-text-fill: orange;");
             } else {
                 label.setStyle("-fx-text-fill: red;");
@@ -340,6 +361,7 @@ public class View implements Observer {
      */
     private Node createNewSkillWidget() {
         HBox newSkillBox = new HBox();
+        newSkillBox.setAlignment(Pos.CENTER);
         Label labelSkill = new Label("Skill:");
 
         textField = new TextField();
@@ -382,8 +404,11 @@ public class View implements Observer {
      * @return the {@link Node} representing the widget
      */
     private Node createSearchWidget() {
+        HBox hBox = new HBox();
         searchButton = new Button("Search");
-        return searchButton;
+        hBox.getChildren().addAll(searchButton);
+        hBox.setAlignment(Pos.CENTER);
+        return hBox;
     }
 
     /**
@@ -395,4 +420,45 @@ public class View implements Observer {
         resultBox = new VBox();
         return resultBox;
     }
+
+    /**
+     * Creates a button to toggle dark mode and places it inside a right-aligned VBox.
+     *
+     * @return a Node containing the dark mode button
+     */
+    private Node createDarkModeButton() {
+        VBox vBox = new VBox();
+        vBox.setAlignment(Pos.CENTER_RIGHT);
+
+        themeButton = new Button("Dark Mode");
+        vBox.getChildren().add(themeButton);
+        return vBox;
+    }
+
+    /**
+     * Toggles the application's theme between dark and light by updating the scene's stylesheet.
+     *
+     * @param scene the Scene whose stylesheet will be updated
+     */
+    private void setTheme(final Scene scene) {
+        scene.getStylesheets().clear();
+
+        if (darkMode) {
+            scene.getStylesheets().add(getClass().getResource("/dark.css").toExternalForm());
+        } else {
+            scene.getStylesheets().add(getClass().getResource("/light.css").toExternalForm());
+        }
+
+        darkMode = !darkMode;
+    }
+
+    /**
+     * Sets the action to be performed when the dark mode button is clicked.
+     *
+     * @param event the EventHandler triggered on button click
+     */
+    public void setDarkMode(final EventHandler<ActionEvent> event) {
+        themeButton.setOnAction(event);
+    }
+
 }

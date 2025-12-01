@@ -18,8 +18,8 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         List<View> views = new ArrayList<View>();
-        View view = new View(stage, 600, 600);
-        View view2 = new View(new Stage(), 400, 400);
+        View view = new View(stage, 800, 800);
+        View view2 = new View(new Stage(), 600, 600);
         views.add(view);
         views.add(view2);
         Controller controller = new Controller(views);

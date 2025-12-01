@@ -77,4 +77,11 @@ public class FacadeSearch {
     public void setExperienceFacade(final ExperienceStrategy experience) {
         model.setExperience(experience);
     }
+
+    /**
+     * Delegates the theme change request to the model.
+     */
+    public void changeThemeFacade() {
+        model.changeTheme();
+    }
 }
