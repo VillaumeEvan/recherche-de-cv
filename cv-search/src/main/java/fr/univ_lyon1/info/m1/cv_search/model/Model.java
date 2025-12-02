@@ -71,46 +71,41 @@ public final class Model {
 
 
     /**
-     * Computes the average skill score of an applicant based on the given
-     * selection and experience strategies, and returns a formatted result.
+     * Computes the applicant's score and matching experiences if they meet the strategies.
      *
-     * @param applicant the applicant to evaluate
-     * @param selection the selection strategy to apply
-     * @param experience the experience strategy to apply
-     * @param skills the list of skills to consider
-     * @return an ApplicantResult containing the formatted text and average score
+     * @param applicant  the applicant to evaluate
+     * @param selection  the skill selection strategy
+     * @param experience the experience strategy
+     * @param skills     the list of skills to check
+     * @return the result containing the average score and matching works
      */
     public ApplicantResult getAverage(final Applicant applicant, final SelectionStrategy selection,
-                             final ExperienceStrategy experience, final List<String> skills) {
-        String text = "";
+                                      final ExperienceStrategy experience,
+                                      final List<String> skills) {
         double avg = 0;
+        Map<Works, List<String>> matchingWorks = new HashMap<>();
+
         if (selection.strategy(applicant, skills) && experience.strategy(applicant, skills)) {
             int sum = 0;
-
             for (String skill : skills) {
                 sum += applicant.getSkill(skill);
             }
-
             avg = skills.isEmpty() ? 0 : (double) sum / skills.size();
-            text = "\n" + applicant.getName() + " (Avg : " + avg + ") :";
+
             for (Works work : applicant.getWorks()) {
-                List<String> matchingSkills = new ArrayList<>();
+                List<String> foundSkills = new ArrayList<>();
                 for (String skill : work.getSkill()) {
                     if (skills.contains(skill)) {
-                        matchingSkills.add(skill);
+                        foundSkills.add(skill);
                     }
                 }
-                if (!matchingSkills.isEmpty()) {
-                    int years = work.getYears();
-                    text += "\n     - " + work.getCorp() + " : " + years + " years ("
-                            + String.join(",", matchingSkills) + ")";
+                if (!foundSkills.isEmpty()) {
+                    matchingWorks.put(work, foundSkills);
                 }
             }
         }
 
-        Map<String, Integer> skillValues = applicant.getSkills();
-
-        return new ApplicantResult(text, avg, skillValues);
+        return new ApplicantResult(applicant, avg, applicant.getSkills(), matchingWorks);
     }
 
 
@@ -192,14 +187,14 @@ public final class Model {
             if (!skills.isEmpty()) {
                 ApplicantResult applicantResult =
                         getAverage(applicant, strategy, experience, skills);
-                if (!applicantResult.getText().isEmpty()) {
+                if (!applicantResult.getMatchingWorks().isEmpty()) {
                     results.add(applicantResult);
                 }
             }
         }
         results.sort((a, b) -> Double.compare(b.getAverage(), a.getAverage()));
         for (ApplicantResult res : results) {
-            if (!res.getText().isEmpty()) {
+            if (!res.getMatchingWorks().isEmpty()) {
                 note.add(res);
             }
         }

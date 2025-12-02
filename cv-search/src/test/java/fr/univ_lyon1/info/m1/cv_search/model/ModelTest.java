@@ -14,7 +14,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -72,11 +71,12 @@ class ModelTest {
         works.add(work);
         a.setWorks(works);
 
-        String result = String.valueOf(model.getAverage(a, new AllAbove50Strategy(),
-                new AboveOneYear(), List.of("Java", "Python")).getText());
+        ApplicantResult result = model.getAverage(a, new AllAbove50Strategy(),
+                new AboveOneYear(), List.of("Java", "Python"));
 
-        assertTrue(result.contains("Alice"));
-        assertTrue(result.contains("70.0"));
+        assertNotNull(result, "Le résultat ne devrait pas être null pour des critères valides");
+        assertEquals("Alice", result.getApplicant().getName());
+        assertEquals(70.0, result.getAverage());
     }
 
     @Test

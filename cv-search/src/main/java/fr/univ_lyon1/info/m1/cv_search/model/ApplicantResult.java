@@ -1,30 +1,35 @@
 package fr.univ_lyon1.info.m1.cv_search.model;
 
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Applicant;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Works;
+
 import java.util.Map;
+import java.util.List;
 
 /**
  * Represents the result of an applicant evaluation, including
  * a descriptive text and an average score.
  */
 public class ApplicantResult {
-
-    private final String text;
+    private final Applicant applicant;
     private final double average;
     private final Map<String, Integer> skillValues;
-
+    private final Map<Works, List<String>> matchingWorks;
 
     /**
      * Creates a new ApplicantResult with the given text and average score.
      *
-     * @param text    descriptive result text
+     * @param applicant applicant
      * @param avg evaluation average score
      * @param skillValues map of skills and their scores
      */
-    public ApplicantResult(final String text,
-                           final double avg, final Map<String, Integer> skillValues) {
-        this.text = text;
+    public ApplicantResult(final Applicant applicant, final double avg,
+                           final Map<String, Integer> skillValues,
+                           final Map<Works, List<String>> matchingWorks) {
+        this.applicant = applicant;
         this.average = avg;
         this.skillValues = skillValues;
+        this.matchingWorks = matchingWorks;
     }
 
     /**
@@ -36,20 +41,23 @@ public class ApplicantResult {
         return skillValues;
     }
 
-    /**
-     * Returns the descriptive result text.
-     *
-     * @return result text
-     */
-    public String getText() {
-        return text;
-    }
-
     /** Returns the average evaluation score.
      *
      * @return average score
      */
     public double getAverage() {
         return average;
+    }
+
+    public Applicant getApplicant() {
+        return applicant;
+    }
+
+    public Map<Works, List<String>> getMatchingWorks() {
+        return matchingWorks;
+    }
+
+    public Map<String, Integer> getSkillValues() {
+        return skillValues;
     }
 }
