@@ -67,9 +67,7 @@ public final class Model {
     public ApplicantList getApplicants() {
         return applicants;
     }
-
-
-
+    
     /**
      * Computes the applicant's score and matching experiences if they meet the strategies.
      *

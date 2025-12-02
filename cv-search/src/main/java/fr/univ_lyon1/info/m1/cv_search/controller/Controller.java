@@ -10,7 +10,7 @@ import fr.univ_lyon1.info.m1.cv_search.view.View;
 import java.util.List;
 
 /**
- * The {@code Controller} class acts as the link between the {@link Model} and the {@link View}.
+ * The {@code Controller} class acts as the link between the Model and the {@link View}.
  * It manages user interactions from the view, applies strategies to the model,
  * and updates the view accordingly.
  */
@@ -20,7 +20,7 @@ public class Controller {
     private final List<View> views;
 
     /**
-     * Creates a new Controller with the given model and view.
+     * Creates a new Controller with the given view.
      *
      * @param views  the view managing the UI
      */
@@ -28,7 +28,19 @@ public class Controller {
         this.facade = new FacadeSearch();
         this.views = views;
         facade.addObserverFacade(views);
+    }
 
+    /**
+     * Creates a new Controller for test with the given the view and facade.
+     *
+     * @param views  the view managing the UI
+     * @param facade  facade
+     */
+    // controlleur de test
+    public Controller(final List<View> views, final FacadeSearch facade) {
+        this.views = views;
+        this.facade = facade;
+        this.facade.addObserverFacade(views);
     }
 
     /**

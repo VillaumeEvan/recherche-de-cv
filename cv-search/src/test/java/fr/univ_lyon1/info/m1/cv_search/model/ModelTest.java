@@ -22,7 +22,6 @@ class ModelTest {
     private Model model;
     private TestObserver observer;
 
-    // Observer minimal pour capturer les événements
     static class TestObserver implements Observer {
         private Event lastEvent;
         @Override
@@ -128,8 +127,6 @@ class ModelTest {
         a.setSkill("Java", 80);
         a.setSkill("Python", 90);
 
-        // On ne peut pas ajouter directement à la liste interne
-        // On teste simplement que la notification est envoyée
         model.setStrategy(new AllAbove50Strategy());
         model.addSkill("Java");
         model.search();
