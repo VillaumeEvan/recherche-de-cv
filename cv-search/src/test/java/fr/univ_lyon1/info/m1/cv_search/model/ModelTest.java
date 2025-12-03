@@ -14,7 +14,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -23,7 +22,6 @@ class ModelTest {
     private Model model;
     private TestObserver observer;
 
-    // Observer minimal pour capturer les événements
     static class TestObserver implements Observer {
         private Event lastEvent;
         @Override
@@ -72,11 +70,12 @@ class ModelTest {
         works.add(work);
         a.setWorks(works);
 
-        String result = String.valueOf(model.getAverage(a, new AllAbove50Strategy(),
-                new AboveOneYear(), List.of("Java", "Python")).getText());
+        ApplicantResult result = model.getAverage(a, new AllAbove50Strategy(),
+                new AboveOneYear(), List.of("Java", "Python"));
 
-        assertTrue(result.contains("Alice"));
-        assertTrue(result.contains("70.0"));
+        assertNotNull(result, "Le résultat ne devrait pas être null pour des critères valides");
+        assertEquals("Alice", result.getApplicant().getName());
+        assertEquals(70.0, result.getAverage());
     }
 
     @Test
@@ -128,8 +127,6 @@ class ModelTest {
         a.setSkill("Java", 80);
         a.setSkill("Python", 90);
 
-        // On ne peut pas ajouter directement à la liste interne
-        // On teste simplement que la notification est envoyée
         model.setStrategy(new AllAbove50Strategy());
         model.addSkill("Java");
         model.search();

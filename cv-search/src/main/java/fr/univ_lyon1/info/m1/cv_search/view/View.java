@@ -2,6 +2,7 @@ package fr.univ_lyon1.info.m1.cv_search.view;
 
 import fr.univ_lyon1.info.m1.cv_search.model.ApplicantResult;
 import fr.univ_lyon1.info.m1.cv_search.model.Observer;
+import fr.univ_lyon1.info.m1.cv_search.model.applicant.Works;
 import fr.univ_lyon1.info.m1.cv_search.model.event.Event;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.experience.ExperienceStrategy;
 import fr.univ_lyon1.info.m1.cv_search.model.strategy.skill.SelectionStrategy;
@@ -309,12 +310,12 @@ public class View implements Observer {
             personBox.setStyle("-fx-border-color: black;");
 
             VBox textBox = new VBox();
-            Label label = new Label(r.getText());
+            Label label = new Label(formatApplicantDisplay(r));
             Double score = r.getAverage();
 
             // Couleur selon la note
             if (score >= 75) {
-                label.setStyle("-fx-text-fill: green; -fx-font-weight: bold;");
+                label.setStyle("-fx-text-fill: green;");
             } else if (score >= 65) {
                 label.setStyle("-fx-text-fill: orange;");
             } else {
@@ -352,6 +353,32 @@ public class View implements Observer {
         scrollPane.setFitToWidth(true);
         resultBox.getChildren().add(scrollPane);
 
+    }
+
+    private String formatApplicantDisplay(final ApplicantResult result) {
+        if (result.getMatchingWorks().isEmpty() && result.getAverage() == 0) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("\n").append(result.getApplicant().getName())
+                .append(" (Avg : ")
+                .append(String.format("%.2f", result.getAverage()))
+                .append(") :");
+
+        for (Map.Entry<Works, List<String>> entry : result.getMatchingWorks().entrySet()) {
+            Works work = entry.getKey();
+            List<String> skills = entry.getValue();
+
+            sb.append("\n     - ")
+                    .append(work.getCorp())
+                    .append(" : ")
+                    .append(work.getYears())
+                    .append(" years (")
+                    .append(String.join(",", skills))
+                    .append(")");
+        }
+        return sb.toString();
     }
 
     /**
@@ -445,9 +472,12 @@ public class View implements Observer {
 
         if (darkMode) {
             scene.getStylesheets().add(getClass().getResource("/dark.css").toExternalForm());
+            themeButton.setText("Light Mode");
         } else {
             scene.getStylesheets().add(getClass().getResource("/light.css").toExternalForm());
+            themeButton.setText("Dark Mode");
         }
+
 
         darkMode = !darkMode;
     }
