@@ -65,7 +65,8 @@ public class Controller {
     }
 
     /**
-     * Call the Facade to add a new skill from the input field to the view unless the input is empty.
+     * Call the Facade to add a new skill from the input field
+     * to the view unless the input is empty.
      * @param view the view
      */
     public void addSkill(final View view) {

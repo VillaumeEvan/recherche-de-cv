@@ -65,7 +65,8 @@ public final class Model {
      * @param selection  the skill selection strategy
      * @param experience the experience strategy
      * @param skills     the list of skills to check
-     * @return the result containing the applicant, the average score, the applicant's skills and matching works
+     * @return the result containing the applicant, the average score,
+     * the applicant's skills and matching works
      */
     public ApplicantResult getAverage(final Applicant applicant, final SelectionStrategy selection,
                                       final ExperienceStrategy experience,
