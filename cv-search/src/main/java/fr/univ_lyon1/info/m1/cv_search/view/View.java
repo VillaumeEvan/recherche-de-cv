@@ -104,7 +104,6 @@ public class View implements Observer {
      * @param height the window height
      */
     public View(final Stage stage, final int width, final int height) {
-        // Name of window
         stage.setTitle("Search for CV");
         VBox root = new VBox(10);
 
@@ -132,7 +131,6 @@ public class View implements Observer {
         root.getChildren().add(createSearchWidget());
         root.getChildren().add(createResultsWidget());
 
-        // Everything's ready: add it to the scene and display it
         scene = new Scene(root, width, height);
         setTheme(scene);
         stage.setScene(scene);
@@ -306,7 +304,6 @@ public class View implements Observer {
             Label label = new Label(formatApplicantDisplay(r));
             Double score = r.getAverage();
 
-            // Couleur selon la note
             if (score >= 75) {
                 label.setStyle("-fx-text-fill: green;");
             } else if (score >= 65) {

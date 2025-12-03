@@ -20,7 +20,6 @@ class SelectionStrategyFactoryTest {
 
     @Test
     void create() {
-        // Vérifie que chaque type retourne la bonne classe
         assertInstanceOf(AllAbove50Strategy.class,
                 SelectionStrategyFactory.create(SelectionType.ALL_ABOVE_50));
         assertInstanceOf(AverageAbove50Strategy.class,
@@ -35,10 +34,8 @@ class SelectionStrategyFactoryTest {
     void createAll() {
         List<SelectionStrategy> strategies = SelectionStrategyFactory.createAll();
 
-        // Vérifie que la l--iste contient le même nombre de stratégies que de types
         assertEquals(SelectionType.values().length, strategies.size());
 
-        // Vérifie que chaque type attendu est présent
         assertTrue(strategies.stream().anyMatch(s -> s instanceof AllAbove50Strategy));
         assertTrue(strategies.stream().anyMatch(s -> s instanceof AverageAbove50Strategy));
         assertTrue(strategies.stream().anyMatch(s -> s instanceof AllAbove60Strategy));

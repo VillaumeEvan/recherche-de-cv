@@ -21,10 +21,8 @@ class AllAbove60StrategyTest {
         AllAbove60Strategy strategy = new AllAbove60Strategy();
         List<String> skills = List.of("Java", "Python");
 
-        // Cas où toutes les compétences sont >= 60
         assertTrue(strategy.strategy(applicant, skills));
 
-        // Cas où une compétence est < 60
         applicant.setSkill("Python", 55);
         assertFalse(strategy.strategy(applicant, skills));
     }

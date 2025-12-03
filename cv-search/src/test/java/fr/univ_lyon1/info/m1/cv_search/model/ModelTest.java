@@ -32,7 +32,6 @@ class ModelTest {
 
     @BeforeEach
     void setup() throws Exception {
-        // Réinitialise le singleton pour chaque test
         java.lang.reflect.Field instanceField = Model.class.getDeclaredField("instance");
         instanceField.setAccessible(true);
         instanceField.set(null, null);

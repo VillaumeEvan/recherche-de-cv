@@ -21,10 +21,8 @@ class AverageAbove50StrategyTest {
         AverageAbove50Strategy strategy = new AverageAbove50Strategy();
         List<String> skills = List.of("Java", "Python");
 
-        // Cas où la moyenne des compétences sont >= 50
         assertTrue(strategy.strategy(applicant, skills));
 
-        // Cas où la moyenne des compétence est < 50
         applicant.setSkill("Python", 10);
         assertFalse(strategy.strategy(applicant, skills));
     }

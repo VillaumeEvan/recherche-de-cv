@@ -21,10 +21,8 @@ class OneAbove70StrategyTest {
         OneAbove70Strategy strategy = new OneAbove70Strategy();
         List<String> skills = List.of("Java", "Python");
 
-        // Cas une des compétences est >= 70
         assertTrue(strategy.strategy(applicant, skills));
 
-        // Cas où toutes les compétences sont < 70
         applicant.setSkill("Java", 50);
         assertFalse(strategy.strategy(applicant, skills));
     }
