@@ -10,9 +10,7 @@ import fr.univ_lyon1.info.m1.cv_search.view.View;
 import java.util.List;
 
 /**
- * The {@code Controller} class acts as the link between the {@link Model} and the {@link View}.
- * It manages user interactions from the view, applies strategies to the model,
- * and updates the view accordingly.
+ * The Controller is the link between the Model and the View.
  */
 public class Controller {
 
@@ -20,9 +18,8 @@ public class Controller {
     private final List<View> views;
 
     /**
-     * Creates a new Controller with the given model and view.
-     *
-     * @param views  the view managing the UI
+     * Creates a new Controller with the model and view.
+     * @param views  the view
      */
     public Controller(final List<View> views) {
         this.facade = new FacadeSearch();
@@ -32,8 +29,7 @@ public class Controller {
     }
 
     /**
-     * Initializes the controller by setting up available selection strategies
-     * and binding UI event handlers for skill addition and applicant search.
+     * Initializes the controller by setting up available selection strategies and set up observer.
      */
     public void initSet() {
         List<SelectionStrategy> strategies = SelectionStrategyFactory.createAll();
@@ -57,9 +53,8 @@ public class Controller {
     }
 
     /**
-     * Adds a new skill from the input field to the view.
-     * If the input is empty, nothing is added.
-     * The skill is also linked to a button allowing its removal.
+     * Call the Facade to add a new skill from the input field to the view unless the input is empty.
+     * @param view the view
      */
     public void addSkill(final View view) {
         String skill = view.getNewSkillText();
@@ -72,25 +67,15 @@ public class Controller {
     }
 
     /**
-     * Removes a skill from the model via the facade layer.
-     * <p>
-     * This method delegates the removal operation to the facade,
-     * which handles the underlying model update and event notifications.
-     * </p>
-     *
-     * @param button the name of the skill to remove
+     * Call the Facade to remove a skill from the selected skills.
+     * @param button the skill to remove
      */
     public void removeSkill(final String button) {
         facade.removeSkillFacade(button);
     }
 
     /**
-     * Changes the current selection strategy of the model via the facade layer.
-     * <p>
-     * The new {@link SelectionStrategy} determines how applicants are filtered or selected.
-     * This call is forwarded to the facade, which updates the model and notifies observers.
-     * </p>
-     *
+     * Call the Facade to changes the current selection strategy of the model.
      * @param strategy the new selection strategy to apply
      */
     public void changeStrategy(final SelectionStrategy strategy) {
@@ -99,31 +84,21 @@ public class Controller {
 
     /**
      * Changes the current experience strategy used by the model via the facade.
-     * <p>
-     * This method updates the strategy that determines how applicants are filtered
-     * based on their years of experience for the selected skills. The change is
-     * delegated to the {@link FacadeSearch}, which will handle the update and
-     * notify any observers of the change.
-     * </p>
-     *
-     * @param experience the new {@link ExperienceStrategy} to apply
+     * @param experience the new filter for years of experience to apply
      */
     public void changeExperience(final ExperienceStrategy experience) {
         facade.setExperienceFacade(experience);
     }
 
     /**
-     * Executes the applicant search using the currently selected strategy and
-     * the list of required skills.
-     * Results are displayed in the view along with the average skill score
-     * of each matching applicant.
+     * Call the Facade to executes the applicant search using the currently selected strategy.
      */
     public void search() {
         facade.searchFacade();
     }
 
     /**
-     * Requests a theme change through the facade.
+     * Call the Facade to switch from light mode to dark mode and vice versa.
      */
     public void changeTheme() {
         facade.changeThemeFacade();

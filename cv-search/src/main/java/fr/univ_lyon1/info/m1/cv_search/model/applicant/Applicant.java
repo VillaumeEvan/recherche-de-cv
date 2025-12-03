@@ -34,7 +34,6 @@ public class Applicant {
 
     /**
      * Returns the name of this applicant.
-     *
      * @return the applicant's name
      */
     public String getName() {
@@ -42,8 +41,7 @@ public class Applicant {
     }
 
     /**
-     * Sets or updates the name of this applicant.
-     *
+     * Sets the name of this applicant.
      * @param name the new name to set
      */
     public void setName(final String name) {
@@ -51,22 +49,16 @@ public class Applicant {
     }
 
     /**
-     * Returns the number of years of experience the applicant has for a given skill.
-     * <p>
-     * If the applicant has no recorded experience for the specified skill, this method
-     * returns 0.
-     * </p>
-     *
-     * @param skill the name of the skill to query
-     * @return the number of years of experience for the skill
+     * Returns the number of years of experience the applicant has for the skill selected.
+     * @param skill the name of the skill to search
+     * @return the number of years of experience
      */
     public int getYear(final String skill) {
         return years.getOrDefault(skill, 0);
     }
 
     /**
-     * Sets the number of years of experience for a given skill.
-     *
+     * Sets the number of years of experience for the selected skill.
      * @param skill the skill name
      * @param value the number of years of experience
      */
@@ -74,11 +66,20 @@ public class Applicant {
         years.put(skill, value);
     }
 
+    /**
+     * Returns the works of this applicant.
+     * @return the applicant's works
+     */
     public List<Works> getWorks() {
         return works;
     }
 
+    /**
+     * Sets the list of works of this applicant.
+     * @param works the new list of works
+     */
     public void setWorks(final List<Works> works) {
         this.works = works;
     }
+
 }

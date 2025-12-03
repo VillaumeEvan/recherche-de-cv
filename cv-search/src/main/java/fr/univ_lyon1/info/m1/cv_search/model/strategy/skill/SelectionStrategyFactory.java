@@ -4,24 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Factory class to create instances of {@link SelectionStrategy}.
- * <p>
- * This class provides methods to create a single strategy based on a type,
- * or a list of all available strategies. It cannot be instantiated.
- * </p>
- *
- * @see SelectionStrategy
- * @see SelectionType
+ * Factory class to create instances of SelectionStrategy.
  */
 public final class SelectionStrategyFactory {
 
     private SelectionStrategyFactory() { }
 
     /**
-     * Creates a {@link SelectionStrategy} instance based on the given type.
-     *
+     * Creates a SelectionStrategy instance based on the given type.
      * @param type the type of strategy to create
-     * @return the corresponding {@link SelectionStrategy} instance
+     * @return the corresponding SelectionStrategy instance
      */
     public static SelectionStrategy create(final SelectionType type) {
         return switch (type) {
@@ -33,9 +25,8 @@ public final class SelectionStrategyFactory {
     }
 
     /**
-     * Creates a list containing one {@link SelectionStrategy} instance
-     * for each type defined in {@link SelectionType}.
-     *
+     * Creates a list containing one SelectionStrategy instance
+     * for each type defined in SelectionType.
      * @return a list of all available strategies
      */
     public static List<SelectionStrategy> createAll() {

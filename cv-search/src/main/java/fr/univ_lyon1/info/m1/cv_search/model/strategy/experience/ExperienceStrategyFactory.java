@@ -6,24 +6,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Factory class to create instances of {@link ExperienceStrategy}.
- * <p>
- * This class provides methods to create a single strategy based on a type,
- * or a list of all available strategies. It cannot be instantiated.
- * </p>
- *
- * @see ExperienceStrategy
- * @see ExperienceLevel
+ * Factory class to create instances of ExperienceStrategy.
  */
 public final class ExperienceStrategyFactory {
 
     private ExperienceStrategyFactory() { }
 
     /**
-     * Creates a {@link ExperienceStrategy} instance based on the given type.
-     *
-     * @param level the type of strategy to create
-     * @return the corresponding {@link ExperienceStrategy} instance
+     * Creates a ExperienceStrategy instance based on the given type.
+     * @param level the type of strategy to create.
+     * @return the corresponding ExperienceStrategy instance.
      */
     public static ExperienceStrategy create(final ExperienceLevel level) {
         return switch (level) {
@@ -35,9 +27,8 @@ public final class ExperienceStrategyFactory {
     }
 
     /**
-     * Creates a list containing one {@link ExperienceStrategy} instance
-     * for each type defined in {@link ExperienceLevel}.
-     *
+     * Creates a list containing a ExperienceStrategy instance
+     * for each type defined in ExperienceLevel.
      * @return a list of all available strategies
      */
     public static List<ExperienceStrategy> createAll() {
