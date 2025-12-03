@@ -31,12 +31,7 @@ import java.util.function.Consumer;
 
 
 /**
- * The {@code View} class represents the graphical user interface of the application.
- * <p>
- * It follows the MVC pattern, implementing {@link Observer} to react to model changes.
- * The view is responsible for displaying components (widgets), handling user input,
- * and delegating actions to the {@code Controller}.
- * </p>
+ * This class represents the graphical user interface of the application.
  */
 public class View implements Observer {
 
@@ -51,15 +46,12 @@ public class View implements Observer {
     private boolean darkMode = false;
     private Scene scene;
 
-
-
     private Consumer<String> removeSkillHandler;
     private Consumer<SelectionStrategy> changeStrategieHandler;
     private Consumer<ExperienceStrategy> changeExperienceHandler;
 
     /**
-     * Updates the view when the observed {@link } changes.
-     *
+     * Updates the view when the changes are observed.
      * @param event the model instance that triggered the update
      */
     @Override
@@ -106,9 +98,7 @@ public class View implements Observer {
     }
 
     /**
-     * Creates the main view of the application, initializes all widgets,
-     * and displays them inside the given stage.
-     *
+     * Creates the view of the application, set up all widgets, and displays them.
      * @param stage  the main window of the JavaFX application
      * @param width  the window width
      * @param height the window height
@@ -151,8 +141,7 @@ public class View implements Observer {
 
     /**
      * Adds a button representing a skill in the search skills box.
-     *
-     * @param skillName     the name of the skill to display
+     * @param skillName the name of the skill
      */
     public void addSkillButton(final String skillName) {
         HBox box = new HBox();
@@ -179,7 +168,6 @@ public class View implements Observer {
 
     /**
      * Removes a skill button from the search skills box.
-     *
      * @param boxButton the button to remove
      */
     public void removeSkillButton(final HBox boxButton) {
@@ -187,8 +175,7 @@ public class View implements Observer {
     }
 
     /**
-     * Defines the action executed when a new skill is added (via button or Enter key).
-     *
+     * Sets the action executed when a new skill is added.
      * @param event the event handler for adding a skill
      */
     public void setOnAddSkill(final EventHandler<ActionEvent> event) {
@@ -196,13 +183,16 @@ public class View implements Observer {
         textField.setOnAction(event);
     }
 
+    /**
+     * Sets the action executed when a new skill is removed.
+     * @param handler the event handler for removing a skill
+     */
     public void setOnRemoveSkill(final Consumer<String> handler) {
         this.removeSkillHandler = handler;
     }
 
     /**
-     * Defines the action executed when the search button is clicked.
-     *
+     * Sets the action executed when the search button is clicked.
      * @param event the event handler for search
      */
     public void setOnSearch(final EventHandler<ActionEvent> event) {
@@ -210,8 +200,7 @@ public class View implements Observer {
     }
 
     /**
-     * Sets the available selection strategies and defines the default one.
-     *
+     * Sets the available selection strategies.
      * @param strategies      the list of available strategies
      * @param defaultStrategy the default strategy to display
      */
@@ -228,8 +217,7 @@ public class View implements Observer {
     }
 
     /**
-     * Sets the experience strategy dropdown with available strategies and a default value.
-     *
+     * Sets the experience strategy combobox with available strategies.
      * @param experiences list of available experience strategies
      * @param defaultExperience strategy selected by default
      */
@@ -245,17 +233,24 @@ public class View implements Observer {
         });
     }
 
+    /**
+     * Sets the handler to be executed when the selection strategy changes.
+     * @param handler a consumer that receives the new SelectionStrategy
+     */
     public void setOnChangeStrategie(final Consumer<SelectionStrategy> handler) {
         this.changeStrategieHandler = handler;
     }
 
+    /**
+     * Sets the handler to be executed when the experience strategy changes.
+     * @param handler a consumer that receives the new ExperienceStrategy
+     */
     public void setOnChangeExperience(final Consumer<ExperienceStrategy> handler) {
         this.changeExperienceHandler = handler;
     }
 
     /**
      * Gets the text typed in the "new skill" text field.
-     *
      * @return the trimmed text of the new skill
      */
     public String getNewSkillText() {
@@ -265,7 +260,7 @@ public class View implements Observer {
     /**
      * Gets the currently selected selection strategy.
      *
-     * @return the selected {@link SelectionStrategy}
+     * @return the selected SelectionStrategy
      */
     public SelectionStrategy getStrategy() {
         return strategyBox.getValue();
@@ -273,7 +268,6 @@ public class View implements Observer {
 
     /**
      * Gets the list of skills currently added by the user.
-     *
      * @return a list of skill names
      */
     public List<String> getSkills() {
@@ -297,8 +291,7 @@ public class View implements Observer {
      * Displays a list of applicant results in the results box.
      * Each applicant is shown in a label colored by score:
      * green ≥70, orange ≥50, red <50.
-     *
-     * @param result list of {@link ApplicantResult} to display
+     * @param result list of ApplicantResult to display
      */
     public void addResultBox(final List<ApplicantResult> result) {
 
@@ -355,6 +348,12 @@ public class View implements Observer {
 
     }
 
+    /**
+     * Formats the display output for a given applicant result.
+     * @param result the applicant result containing applicant data, average score,
+     * and matching work experiences
+     * @return a formatted string representing the applicant's information
+     */
     private String formatApplicantDisplay(final ApplicantResult result) {
         if (result.getMatchingWorks().isEmpty() && result.getAverage() == 0) {
             return "";
@@ -383,8 +382,7 @@ public class View implements Observer {
 
     /**
      * Creates the widget for entering a new skill (label, text field, and button).
-     *
-     * @return the {@link Node} representing the widget
+     * @return the Node representing the widget
      */
     private Node createNewSkillWidget() {
         HBox newSkillBox = new HBox();
@@ -402,8 +400,7 @@ public class View implements Observer {
 
     /**
      * Creates the widget containing the strategy selection dropdown.
-     *
-     * @return the {@link Node} representing the widget
+     * @return the Node representing the widget
      */
     private Node createStrategyWidget() {
         strategyBox = new ComboBox<>();
@@ -417,8 +414,7 @@ public class View implements Observer {
 
     /**
      * Creates the container for the current list of skills added by the user.
-     *
-     * @return the {@link Node} representing the widget
+     * @return the Node representing the widget
      */
     private Node createCurrentSearchSkillsWidget() {
         searchSkillsBox = new HBox();
@@ -427,8 +423,7 @@ public class View implements Observer {
 
     /**
      * Creates the search button widget.
-     *
-     * @return the {@link Node} representing the widget
+     * @return the Node representing the widget
      */
     private Node createSearchWidget() {
         HBox hBox = new HBox();
@@ -440,8 +435,7 @@ public class View implements Observer {
 
     /**
      * Creates the results box widget for displaying applicants.
-     *
-     * @return the {@link Node} representing the widget
+     * @return the Node representing the widget
      */
     private Node createResultsWidget() {
         resultBox = new VBox();
@@ -450,7 +444,6 @@ public class View implements Observer {
 
     /**
      * Creates a button to toggle dark mode and places it inside a right-aligned VBox.
-     *
      * @return a Node containing the dark mode button
      */
     private Node createDarkModeButton() {
@@ -464,7 +457,6 @@ public class View implements Observer {
 
     /**
      * Toggles the application's theme between dark and light by updating the scene's stylesheet.
-     *
      * @param scene the Scene whose stylesheet will be updated
      */
     private void setTheme(final Scene scene) {
@@ -484,7 +476,6 @@ public class View implements Observer {
 
     /**
      * Sets the action to be performed when the dark mode button is clicked.
-     *
      * @param event the EventHandler triggered on button click
      */
     public void setDarkMode(final EventHandler<ActionEvent> event) {

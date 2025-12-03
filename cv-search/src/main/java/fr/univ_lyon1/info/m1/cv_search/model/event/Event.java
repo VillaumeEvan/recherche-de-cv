@@ -1,22 +1,16 @@
 package fr.univ_lyon1.info.m1.cv_search.model.event;
 
 /**
- * Represents an event in the application, used to notify observers.
- * <p>
- * Each event has a type and optional data associated with it.
- * </p>
- *
- * @see EventType
+ * Represents an event in the application notified to the observers.
  */
 public class Event {
     private final EventType type;
     private final Object data;
 
     /**
-     * Constructs a new Event with the given type and data.
-     *
+     * Constructs an Event with the provided data.
      * @param type the type of the event
-     * @param data optional data associated with the event
+     * @param data the data associated to the event
      */
     public Event(final EventType type, final Object data) {
         this.type = type;
@@ -24,8 +18,7 @@ public class Event {
     }
 
     /**
-     * Returns the type of this event.
-     *
+     * Returns the type of the event.
      * @return the event type
      */
     public EventType getType() {
@@ -33,9 +26,8 @@ public class Event {
     }
 
     /**
-     * Returns the data associated with this event.
-     *
-     * @return the event data, may be null
+     * Returns the data associated to the event.
+     * @return the event data
      */
     public Object getData() {
         return data;

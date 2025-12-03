@@ -63,7 +63,7 @@ public class ApplicantBuilder {
         List<Works> works = new ArrayList<>();
 
         for (Map.Entry<String, Map<String, Object>> entry : experiences.entrySet()) {
-            String company = entry.getKey();  // "Google", "Facebook"
+            String company = entry.getKey();
             Map<String, Object> job = entry.getValue();
 
             int start = (int) job.get("start");
@@ -72,10 +72,8 @@ public class ApplicantBuilder {
 
             List<String> keywords = (List<String>) job.get("keywords");
 
-            // Ajouter dans works
             works.add(new Works(company, keywords, years));
 
-            // Mettre à jour les années des compétences
             for (String skill : keywords) {
                 int current = a.getYear(skill);
                 a.setYear(skill, current + years);

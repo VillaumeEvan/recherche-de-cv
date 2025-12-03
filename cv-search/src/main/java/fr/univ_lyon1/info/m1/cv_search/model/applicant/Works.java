@@ -24,21 +24,24 @@ public class Works {
     }
 
     /**
-     * Get the corporation name
+     * Get the corporation name.
      * @return the corporation name
      */
     public String getCorp() {
         return corp;
     }
 
-    /**     * @return list of skills used
+    /**
+     * Get the skills used during the experience.
+     * @return the list of skills used
      */
     public List<String> getSkill() {
         return skill;
     }
 
     /**
-     * @return duration of the experience in years
+     * Get the years of experience for a work.
+     * @return the duration
      */
     public Integer getYears() {
         return years;

@@ -16,23 +16,17 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The {@code Model} class represents the data part of the application in an MVC architecture.
- * <p>
- * It follows the <b>Observer design pattern</b>: observers can be registered to the model
- * and will be notified whenever the model's state changes.
- * </p>
+ * The Model class represents the data part of the application in an MVC architecture.
+ * It can notify the observer whenever the model's state changes.
  */
 public final class Model {
 
     private static Model instance;
 
     /**
-     * Returns the single instance of the {@code Model}.
-     * <p>
+     * Returns the single instance of the Model.
      * If the instance does not yet exist, it is created.
-     * </p>
-     *
-     * @return the unique {@code Model} instance
+     * @return the unique Model instance
      */
     public static Model getInstance() {
         if (instance == null) {
@@ -43,9 +37,7 @@ public final class Model {
 
     /**
      * Private constructor to enforce the Singleton pattern.
-     * <p>
      * Initializes the list of applicants, observers, and skills.
-     * </p>
      */
     private Model() {
         applicants = new ApplicantListBuilder(new File(".")).build();
@@ -61,8 +53,7 @@ public final class Model {
 
     /**
      * Returns the list of all applicants managed by this model.
-     *
-     * @return the {@link ApplicantList} of applicants
+     * @return the ApplicantList of applicants
      */
     public ApplicantList getApplicants() {
         return applicants;
@@ -70,12 +61,11 @@ public final class Model {
     
     /**
      * Computes the applicant's score and matching experiences if they meet the strategies.
-     *
      * @param applicant  the applicant to evaluate
      * @param selection  the skill selection strategy
      * @param experience the experience strategy
      * @param skills     the list of skills to check
-     * @return the result containing the average score and matching works
+     * @return the result containing the applicant, the average score, the applicant's skills and matching works
      */
     public ApplicantResult getAverage(final Applicant applicant, final SelectionStrategy selection,
                                       final ExperienceStrategy experience,
@@ -109,8 +99,7 @@ public final class Model {
 
     /**
      * Sets the selection strategy used by the model and notifies observers of the change.
-     *
-     * @param strategy the new {@link SelectionStrategy} to apply
+     * @param strategy the new SelectionStrategy to apply
      */
     public void setStrategy(final SelectionStrategy strategy) {
         this.strategy = strategy;
@@ -119,7 +108,6 @@ public final class Model {
 
     /**
      * Updates the current experience strategy and notifies all observers.
-     *
      * @param experience the new experience strategy to set
      */
     public void setExperience(final ExperienceStrategy experience) {
@@ -128,8 +116,7 @@ public final class Model {
     }
 
     /**
-     * Registers a new {@link Observer} to this model.
-     *
+     * Registers a new Observer to this model.
      * @param observer the observer to add
      */
     public void addObserver(final Observer observer) {
@@ -137,8 +124,7 @@ public final class Model {
     }
 
     /**
-     * Removes an {@link Observer} from this model.
-     *
+     * Removes an Observer from this model.
      * @param observer the observer to remove
      */
     public void removeObserver(final Observer observer) {
@@ -148,7 +134,6 @@ public final class Model {
     /**
      * Adds a new skill to the list if it does not already exist,
      * then notifies all observers about the addition.
-     *
      * @param skill the name of the skill to add
      */
     public void addSkill(final String skill) {
@@ -161,7 +146,6 @@ public final class Model {
     /**
      * Removes a skill from the list if it exists,
      * then notifies all observers about the removal.
-     *
      * @param skill the name of the skill to remove
      */
     public void removeSkill(final String skill) {
@@ -171,11 +155,8 @@ public final class Model {
     }
 
     /**
-     * Performs a search using the current {@link SelectionStrategy} and the selected skills.
-     * <p>
-     * The result is a List containing the names and average scores of all matching applicants,
-     * which is then sent to all observers as an event.
-     * </p>
+     * Performs a search using the current SelectionStrategy and the selected skills.
+     *then notifies all observers about the result.
      */
     public void search() {
         Map<Double, ApplicantResult> map = new HashMap<>();
@@ -209,10 +190,6 @@ public final class Model {
 
     /**
      * Notifies all registered observers that the state of the model has changed.
-     * <p>
-     * This will trigger each observer's {@code update} method,
-     * passing this model as a parameter.
-     * </p>
      */
     public void notifyObservers(final Event event) {
         for (Observer observer : observers) {

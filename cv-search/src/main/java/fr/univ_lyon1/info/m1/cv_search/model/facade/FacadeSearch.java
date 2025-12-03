@@ -8,11 +8,7 @@ import fr.univ_lyon1.info.m1.cv_search.view.View;
 import java.util.List;
 
 /**
- * Facade class to simplify interactions with the {@link Model}.
- * <p>
- * Provides high-level methods to set strategies, manage skills, perform searches,
- * and register observers without exposing the internal details of the model.
- * </p>
+ * Facade class to simplify interactions with the Model.
  */
 public class FacadeSearch {
     private final Model model;
@@ -25,8 +21,7 @@ public class FacadeSearch {
     }
 
     /**
-     * Sets the selection strategy in the model.
-     *
+     * Sets the selection strategy in the Model.
      * @param currentStrategy the strategy to apply
      */
     public void setStrategyFacade(final SelectionStrategy currentStrategy) {
@@ -34,8 +29,7 @@ public class FacadeSearch {
     }
 
     /**
-     * Adds a skill to the model.
-     *
+     * Adds a skill to the Model.
      * @param skill the skill to add
      */
     public void addSkillFacade(final String skill) {
@@ -43,8 +37,7 @@ public class FacadeSearch {
     }
 
     /**
-     * Removes a skill from the model.
-     *
+     * Removes a skill from the Model.
      * @param button the skill to remove
      */
     public void removeSkillFacade(final String button) {
@@ -52,7 +45,7 @@ public class FacadeSearch {
     }
 
     /**
-     * Executes a search in the model using the current strategy and skills.
+     * Search in the model using the current strategy and skills.
      */
     public void searchFacade() {
         model.search();
@@ -60,7 +53,6 @@ public class FacadeSearch {
 
     /**
      * Registers a list of views as observers of the model.
-     *
      * @param views the list of views to add as observers
      */
     public void addObserverFacade(final List<View> views) {
@@ -71,7 +63,6 @@ public class FacadeSearch {
 
     /**
      * Sets the current experience strategy in the model.
-     *
      * @param experience the experience strategy to apply
      */
     public void setExperienceFacade(final ExperienceStrategy experience) {
